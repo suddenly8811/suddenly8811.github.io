@@ -552,8 +552,8 @@
       out.scenarios.push({ key: 'B', name: '배우자 사용액 내 카드에 합산', ded: comb.totalDed, save: comb.totalDed * marginal(p1.gross).totalRate, desc: '배우자가 기본공제 대상(총급여 500만원 이하)이라 카드 사용액 합산 가능' });
     }
 
-    // 시나리오 C: 공동생활비 명의 최적 배분 (둘 다 소득이 있는 경우 중심)
-    if (hasSpouseSpend) {
+    // 시나리오 C: 공동생활비 명의 최적 배분 (배우자가 기본공제 대상이 아닌, 각자 소득이 있는 경우 중심)
+    if (hasSpouseSpend && !spouseEligible) {
       // 자녀 공제 귀속은 유리한 쪽으로
       var betterCh = p1.children;
       if (p1.children > 0) {
@@ -703,7 +703,7 @@
     var hs = housingStatus(inp.house);
     var hbox = '';
     var badge = hs.eligible ? '<span class="badge ok">공제 대상</span>' : '<span class="badge danger">공제 대상 아님</span>';
-    hbox += '<div style="margin-bottom:8px">' + badge + ' <span class="tiny muted">공제 한도 ' + (hs.limit > 0 ? WT.won(hs.limit) : '—') + '</span></div>';
+    hbox += '<div style="margin-bottom:8px">' + badge + ' <span class="tiny muted">' + (hs.eligible ? '공제 한도 ' + WT.won(hs.limit) : (hs.limit > 0 ? '공제 한도 ' + WT.won(hs.limit) + ' (요건 미충족)' : '공제 한도 없음')) + '</span></div>';
     for (var j = 0; j < hs.checks.length; j++) {
       hbox += '<div class="tiny" style="margin-bottom:3px">' + (hs.checks[j].ok ? '✅ ' : '❌ ') + hs.checks[j].text + '</div>';
     }
