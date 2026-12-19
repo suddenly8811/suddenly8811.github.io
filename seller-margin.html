@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스마트스토어·쿠팡 마진 계산기 · 광고 손익분기 ROAS 계산 | 실무계산소</title>
+<meta name="description" content="판매가·매입원가·마켓 수수료(스마트스토어·쿠팡)·배송비·부가세 10%·광고비를 넣으면 건당 순이익과 마진율, 광고 손익분기 ROAS와 손익분기 CPC, 목표 마진을 위한 최소 판매가까지 자동 계산합니다. 2026년 수수료율 프리셋 포함.">
+<meta name="keywords" content="스마트스토어 마진 계산기, 쿠팡 마진 계산기, ROAS 계산기, 손익분기 ROAS, 오픈마켓 수수료, 부가세 포함 마진, 셀러 수익 계산, 손익분기 CPC">
+<link rel="canonical" href="https://suddenly8811.github.io/seller-margin.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="실무계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="스마트스토어·쿠팡 마진 계산기 & 광고 손익분기 ROAS">
+<meta property="og:description" content="수수료·배송비·부가세·광고비까지 반영한 건당 순이익, 마진율, 손익분기 ROAS·CPC, 목표 마진 최소 판매가를 한 번에 계산합니다.">
+<meta property="og:url" content="https://suddenly8811.github.io/seller-margin.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="스마트스토어·쿠팡 마진 계산기 & 손익분기 ROAS | 실무계산소">
+<meta name="twitter:description" content="수수료·배송비·부가세·광고까지 넣고 건당 순이익과 손익분기 ROAS를 계산하세요.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "스마트스토어·쿠팡 마진 & 광고 손익분기(ROAS) 계산기",
+  "url": "https://suddenly8811.github.io/seller-margin.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "판매가, 매입원가, 마켓 수수료, 배송비, 부가세 10%, 광고비를 반영해 건당 순이익·마진율·손익분기 ROAS·손익분기 CPC·목표 마진 최소 판매가를 계산하는 무료 웹 도구.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "스마트스토어·쿠팡·오픈마켓 수수료 프리셋(부가세 포함 기준)",
+    "부가세 10% 및 매입세액 공제 반영 순이익 계산",
+    "광고 손익분기 ROAS·손익분기 CPC 자동 계산",
+    "목표 마진율 달성을 위한 최소 판매가 역산"
+  ],
+  "publisher": { "@type": "Organization", "name": "실무계산소", "url": "https://suddenly8811.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "손익분기 ROAS는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "광고비를 쓰기 전 건당 공헌이익(광고 전 순이익)을 광고비로 회수하는 ROAS가 손익분기점입니다. 광고비에 부가세 10%가 포함된다고 보면 손익분기 ROAS(%) = 판매가 ÷ (1.1 × 광고 전 공헌이익) × 100입니다. 예를 들어 판매가 29,900원, 광고 전 공헌이익이 8,000원이면 손익분기 ROAS는 약 340%입니다." } },
+    { "@type": "Question", "name": "스마트스토어와 쿠팡 수수료는 몇 퍼센트인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "스마트스토어는 Npay 수수료(영세 1.947% ~ 일반 3.630%, 부가세 포함)와 판매수수료(일반 유입 3%, 판매자 마케팅 링크 유입 1%)가 합해져 2.95%~6.63% 수준입니다. 쿠팡은 카테고리별 판매수수료 4~10.9%(부가세 별도)에 부가세 10%가 더해져 정산 시 10.8% 카테고리는 11.88%가 빠지며, 월 매출 100만원 이상이면 월 서비스 이용료 55,000원(부가세 포함)이 붙습니다. 본인 요율은 각 판매자센터에서 확인 후 입력하세요." } },
+    { "@type": "Question", "name": "부가세 10%는 마진에 어떻게 반영해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "고객이 낸 판매가에는 부가세가 포함되어 있어 그중 1/11은 내 돈이 아니라 나중에 낼 부가세입니다. 일반과세자는 매입·수수료·광고비에 붙은 부가세를 매입세액으로 공제하고 차액을 납부하므로, 이 계산기는 공급가(판매가 ÷ 1.1) 기준으로 매출·비용을 정리하고 부가세 납부액을 따로 보여줍니다." } },
+    { "@type": "Question", "name": "마진율은 판매가 기준인가요 공급가 기준인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 두 가지를 모두 보여줍니다. 영업이익률(공급가 기준)은 부가세를 뺀 실제 매출에서 비용을 뺀 비율이고, 결제가 기준 마진율은 고객이 결제한 금액에서 본 비율입니다. 셀러들 사이에서 통용되는 '마진율'은 보통 판매가 기준이므로 두 수치를 함께 확인하세요." } },
+    { "@type": "Question", "name": "목표 마진을 남기려면 판매가를 얼마로 정해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 계산기의 '목표 마진 최소 판매가'는 매입원가·수수료율·배송비·광고비·목표 마진율을 넣으면 역산한 값입니다. 판매가(부가세 포함) = 1.1 × (고정비 공급가 합계) ÷ (1 − 수수료율 − 목표 마진율)로 계산합니다(별도 수취 배송비가 있으면 보정)." } }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "실무계산소", "item": "https://suddenly8811.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "셀러 마진·ROAS 계산기", "item": "https://suddenly8811.github.io/seller-margin.html" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header no-print">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">🧮</span>실무계산소</a>
+    <nav class="site-nav" aria-label="주요 도구">
+      <a href="3dprint-cost.html">3D프린팅 견적</a>
+      <a href="seller-margin.html">셀러 마진·ROAS</a>
+      <a href="yearend-tax.html">연말정산 카드</a>
+      <a href="freelance-tax.html">프리랜서 세금</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button id="themeToggle" class="theme-btn" type="button" aria-label="다크 모드로 전환">🌙</button>
+  </div>
+</header>
+
+<main>
+<div class="container">
+  <p class="breadcrumb no-print"><a href="index.html">홈</a><span>›</span>셀러 마진·ROAS 계산기</p>
+
+  <section class="hero no-print">
+    <span class="eyebrow">스마트스토어·쿠팡 셀러 실무</span>
+    <h1>스마트스토어·쿠팡 마진 계산기<br>+ 광고 손익분기 ROAS 계산</h1>
+    <p class="lead">판매가, 매입원가, 마켓 수수료, 배송비, <strong>부가세 10%</strong>, 광고비까지 한 번에 넣으면 <strong>건당 순이익·마진율</strong>과 <strong>광고 손익분기 ROAS·손익분기 CPC</strong>, <strong>목표 마진을 남기는 최소 판매가</strong>까지 자동으로 계산합니다. “팔수록 손해인 가격”을 먼저 걸러내는 실전용 도구입니다.</p>
+  </section>
+
+  <section class="section no-print">
+    <div class="calc-layout">
+      <div class="calc-panel">
+        <fieldset>
+          <legend>1. 판매가·원가</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="price">판매가 (고객 결제가)</label>
+              <div class="input-wrap">
+                <input id="price" class="has-unit" type="number" min="0" step="100" value="29900" inputmode="numeric">
+                <span class="unit">원 (VAT 포함)</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="buyCost">매입원가</label>
+              <div class="input-wrap">
+                <input id="buyCost" class="has-unit" type="number" min="0" step="100" value="12000" inputmode="numeric">
+                <span class="unit">원 (VAT 포함)</span>
+              </div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="custShip">고객 부담 배송비 (별도 수취)</label>
+              <div class="input-wrap">
+                <input id="custShip" class="has-unit" type="number" min="0" step="100" value="0" inputmode="numeric">
+                <span class="unit">원 (VAT 포함)</span>
+              </div>
+              <span class="hint">무료배송이면 0원</span>
+            </div>
+            <div class="field">
+              <label for="shipOut">판매자 부담 배송비</label>
+              <div class="input-wrap">
+                <input id="shipOut" class="has-unit" type="number" min="0" step="100" value="2500" inputmode="numeric">
+                <span class="unit">원 (VAT 포함)</span>
+              </div>
+            </div>
+          </div>
+          <label class="check"><input id="vatCredit" type="checkbox" checked> 일반과세자 — 매입·수수료·광고비의 부가세를 매입세액으로 공제</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. 마켓 수수료</legend>
+          <div class="field">
+            <label for="feePreset">플랫폼 프리셋 (정산 시 VAT 포함 요율)</label>
+            <div class="input-wrap">
+              <select id="feePreset">
+                <option value="4.95">스마트스토어 영세 · 일반유입 (Npay 1.947% + 판매 3%) = 4.95%</option>
+                <option value="2.95">스마트스토어 영세 · 내 마케팅링크 유입 (1.947% + 1%) = 2.95%</option>
+                <option value="6.63">스마트스토어 일반등급 · 일반유입 (3.63% + 3%) = 6.63%</option>
+                <option value="4.63">스마트스토어 일반등급 · 내 마케팅링크 유입 (3.63% + 1%) = 4.63%</option>
+                <option value="8.58">쿠팡 가전·생활용품 (7.8% × 1.1) = 8.58%</option>
+                <option value="11.55">쿠팡 패션 (10.5% × 1.1) = 11.55%</option>
+                <option value="11.66">쿠팡 식품 (10.6% × 1.1) = 11.66%</option>
+                <option value="11.88">쿠팡 주방·가구·도서 등 (10.8% × 1.1) = 11.88%</option>
+                <option value="13">지마켓·11번가 등 오픈마켓 (예시) = 13%</option>
+                <option value="3.5">자사몰 PG 결제수수료 (예시) = 3.5%</option>
+                <option value="custom">직접 입력</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="feeRate">마켓 수수료율</label>
+              <div class="input-wrap">
+                <input id="feeRate" class="has-unit" type="number" min="0" max="90" step="0.01" value="4.95" inputmode="decimal">
+                <span class="unit">% (VAT 포함)</span>
+              </div>
+              <span class="hint">상품 결제액 기준</span>
+            </div>
+            <div class="field">
+              <label for="fixedMonthly">월 고정비 (쿠팡 서비스 이용료 등)</label>
+              <div class="input-wrap">
+                <input id="fixedMonthly" class="has-unit" type="number" min="0" step="1000" value="0" inputmode="numeric">
+                <span class="unit">원/월</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="monthQty">월 예상 판매량</label>
+              <div class="input-wrap">
+                <input id="monthQty" class="has-unit" type="number" min="1" step="1" value="100" inputmode="numeric">
+                <span class="unit">개/월</span>
+              </div>
+              <span class="hint">고정비 건당 배분</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. 광고·기타 비용</legend>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="adCost">건당 광고비</label>
+              <div class="input-wrap">
+                <input id="adCost" class="has-unit" type="number" min="0" step="100" value="0" inputmode="numeric">
+                <span class="unit">원 (VAT 포함)</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="convRate">광고 전환율 (클릭→구매)</label>
+              <div class="input-wrap">
+                <input id="convRate" class="has-unit" type="number" min="0.01" max="100" step="0.1" value="2" inputmode="decimal">
+                <span class="unit">%</span>
+              </div>
+              <span class="hint">손익분기 CPC 계산용</span>
+            </div>
+            <div class="field">
+              <label for="packCost">포장·부자재비</label>
+              <div class="input-wrap">
+                <input id="packCost" class="has-unit" type="number" min="0" step="100" value="500" inputmode="numeric">
+                <span class="unit">원/건</span>
+              </div>
+            </div>
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="returnRate">반품·불량률</label>
+              <div class="input-wrap">
+                <input id="returnRate" class="has-unit" type="number" min="0" max="100" step="0.1" value="3" inputmode="decimal">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="returnLoss">반품 1건당 손실</label>
+              <div class="input-wrap">
+                <input id="returnLoss" class="has-unit" type="number" min="0" step="100" value="3000" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">회수 불가 배송·포장·파손</span>
+            </div>
+            <div class="field">
+              <label for="otherCost">기타 비용</label>
+              <div class="input-wrap">
+                <input id="otherCost" class="has-unit" type="number" min="0" step="100" value="0" inputmode="numeric">
+                <span class="unit">원/건</span>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. 목표 마진 (최소 판매가 역산)</legend>
+          <div class="field">
+            <label for="targetMargin">목표 마진율 (공급가 기준)</label>
+            <div class="input-wrap">
+              <input id="targetMargin" class="has-unit" type="number" min="0" max="95" step="1" value="15" inputmode="decimal">
+              <span class="unit">%</span>
+            </div>
+            <span class="hint">이 마진을 남기려면 판매가를 최소 얼마로 정해야 하는지 계산합니다.</span>
+          </div>
+        </fieldset>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" type="button" id="resetBtn">↺ 기본값으로 초기화</button>
+        </div>
+      </div>
+
+      <div class="result-panel">
+        <div class="big-result">
+          <div class="label">건당 순이익 (광고비·부가세 반영 후)</div>
+          <div class="value" id="bigValue">—</div>
+          <div class="sub" id="bigSub">—</div>
+        </div>
+
+        <div class="kv"><span class="k">매출 공급가 (VAT 제외)</span><span class="v" id="rRevSupply">—</span></div>
+        <div class="kv"><span class="k">매입원가 (공급가)</span><span class="v" id="rBuy">—</span></div>
+        <div class="kv"><span class="k">마켓 수수료 <span class="tiny muted" id="rFeeTag"></span></span><span class="v" id="rFee">—</span></div>
+        <div class="kv"><span class="k">판매자 배송비</span><span class="v" id="rShip">—</span></div>
+        <div class="kv"><span class="k">광고비</span><span class="v" id="rAd">—</span></div>
+        <div class="kv"><span class="k">포장·부자재</span><span class="v" id="rPack">—</span></div>
+        <div class="kv"><span class="k">반품·불량 손실 <span class="tiny muted" id="rReturnTag"></span></span><span class="v" id="rReturn">—</span></div>
+        <div class="kv"><span class="k">고정비 배분</span><span class="v" id="rFixed">—</span></div>
+        <div class="kv"><span class="k">기타 비용</span><span class="v" id="rOther">—</span></div>
+        <div class="kv"><span class="k">납부 부가세 (매출 − 매입)</span><span class="v" id="rVat">—</span></div>
+        <div class="kv total"><span class="k">영업이익 (공급가 기준)</span><span class="v" id="rProfit">—</span></div>
+        <div class="kv"><span class="k">마진율 (공급가 기준 / 결제가 기준)</span><span class="v" id="rMargin">—</span></div>
+        <div class="kv"><span class="k">마켓 정산금 예상 (통장 입금)</span><span class="v" id="rSettle">—</span></div>
+
+        <h3 style="margin-top:16px">광고 손익분기</h3>
+        <div class="kv"><span class="k">광고 전 공헌이익 (건당)</span><span class="v" id="rContribution">—</span></div>
+        <div class="kv"><span class="k">손익분기 ROAS</span><span class="v warn" id="rBeroas">—</span></div>
+        <div class="kv"><span class="k">현재 ROAS</span><span class="v" id="rCurRoas">—</span></div>
+        <div class="kv"><span class="k">손익분기 클릭당 입찰가 (CPC)</span><span class="v" id="rBecpc">—</span></div>
+
+        <div class="callout accent" id="minPriceBox">
+          <strong>목표 마진 달성을 위한 최소 판매가:</strong> <span id="rMinPrice">—</span>
+        </div>
+
+        <h3>원가 구성</h3>
+        <div class="bar-list" id="barList"></div>
+
+        <p class="note">※ 수수료 프리셋은 2026년 12월 공개 자료 기준의 예시입니다. 실제 적용 요율은 스마트스토어센터 ‘나의 수수료 정보’, 쿠팡 윙 ‘카테고리별 판매 수수료’에서 확인해 직접 입력하세요. 계산 결과는 참고용 추정치입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section no-print">
+    <div class="prose">
+      <h2>셀러 마진 계산, 이 순서로 확인하세요</h2>
+      <p>“판매가에서 수수료 떼고 원가 빼면 남는 것 같다”는 계산은 <strong>부가세 1/11</strong>과 <strong>광고비 부가세</strong>, <strong>반품 손실</strong>을 빼먹기 쉽습니다. 아래 순서가 이 계산기의 계산 원리입니다.</p>
+      <ol>
+        <li><strong>공급가 분리</strong> — 고객 결제가 ÷ 1.1이 실제 내 매출(공급가), 나머지는 부가세입니다.</li>
+        <li><strong>비용을 공급가 기준으로 정리</strong> — 매입원가, 마켓 수수료, 배송비, 광고비, 포장비 모두 부가세 포함 금액이면 ÷ 1.1로 공급가 기준 비용을 구합니다(일반과세자는 매입세액 공제).</li>
+        <li><strong>영업이익 = 매출 공급가 − 모든 비용 공급가</strong>. 여기서 부가세 납부액은 매출세액 − 매입세액으로 따로 계산됩니다.</li>
+        <li><strong>손익분기 ROAS</strong> — 광고비를 쓰기 전 공헌이익을 회수하는 ROAS부터가 손익분기입니다.</li>
+      </ol>
+
+      <h2>2026년 기준 채널별 수수료 구조 (예시)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>채널</th><th>수수료 구조</th><th class="num">정산 시 VAT 포함</th><th>비고</th></tr>
+          </thead>
+          <tbody>
+            <tr class="highlight"><td>스마트스토어 (영세)</td><td>Npay 1.947% + 판매수수료 3%</td><td class="num">4.95%</td><td>내 마케팅링크 유입이면 판매수수료 1% → 2.95%</td></tr>
+            <tr class="highlight"><td>스마트스토어 (일반 등급)</td><td>Npay 3.630% + 판매수수료 3%</td><td class="num">6.63%</td><td>마케팅링크 유입이면 4.63%</td></tr>
+            <tr><td>쿠팡 (가전·생활용품)</td><td>판매수수료 7.8% + VAT</td><td class="num">8.58%</td><td rowspan="4">카테고리별 요율, 월 매출 100만원 이상이면 서비스 이용료 55,000원(월, VAT 포함)</td></tr>
+            <tr><td>쿠팡 (패션)</td><td>판매수수료 10.5% + VAT</td><td class="num">11.55%</td></tr>
+            <tr><td>쿠팡 (식품)</td><td>판매수수료 10.6% + VAT</td><td class="num">11.66%</td></tr>
+            <tr><td>쿠팡 (주방·가구·도서 등)</td><td>판매수수료 10.8% + VAT</td><td class="num">11.88%</td></tr>
+            <tr><td>오픈마켓 (지마켓·11번가 등)</td><td>카테고리·등급별 상이</td><td class="num">약 13% 예시</td><td>셀러 등급·카테고리에 따라 확인</td></tr>
+            <tr><td>자사몰</td><td>PG 결제수수료</td><td class="num">약 3~4% 예시</td><td>PG 계약 조건에 따라 확인</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">출처: 스마트스토어 고객센터(2025년 6월·10월 변경 반영), 쿠팡 마켓플레이스 안내(공개 표·2026년 12월 확인). 요율은 사전 고지 없이 바뀔 수 있으므로 판매 직전 각 판매자센터에서 확인하세요.</p>
+
+      <h2>손익분기 ROAS와 손익분기 CPC 공식</h2>
+      <ul>
+        <li><strong>광고 전 공헌이익</strong> = 판매가에서 원가·수수료·배송비·포장비를 빼고 <u>광고비만 빼지 않은</u> 금액(공급가 기준).</li>
+        <li><strong>손익분기 ROAS(%)</strong> = 판매가(부가세 포함) ÷ (1.1 × 광고 전 공헌이익) × 100.</li>
+        <li><strong>손익분기 CPC</strong> = 광고 전 공헌이익 × 광고 전환율. 전환율이 2%라면 클릭 50회에 1건이 팔리므로, 클릭당 비용이 공헌이익 ÷ 50을 넘으면 광고로는 손해입니다.</li>
+      </ul>
+      <div class="callout">
+        <strong>예시:</strong> 판매가 29,900원, 매입원가 12,000원, 스마트스토어 영세 4.95%, 배송비 2,500원, 포장 500원, 반품률 3% 기준 → 광고 전 공헌이익이 약 <strong>1만 원</strong>이라면 손익분기 ROAS는 약 <strong>270%</strong>입니다. 즉 광고비 1만 원으로 2만 7천 원 이하를 팔면 광고가 손해입니다.
+      </div>
+
+      <h2>부가세 함정 피하는 법</h2>
+      <ul>
+        <li><strong>판매가에 부가세가 포함</strong>되어 있으면 1/11은 내 돈이 아닙니다. 부가세를 빼고 마진을 계산해야 실제 이익이 보입니다.</li>
+        <li><strong>매입세액 공제</strong>: 일반과세자는 매입원가·수수료·광고비에 붙은 부가세를 납부세액에서 뺄 수 있습니다. 간이과세자는 구조가 달라 이 계산기의 ‘매입세액 공제’를 해제하고 보수적으로 보세요.</li>
+        <li><strong>쿠팡 수수료는 부가세 별도</strong>로 고지되는 경우가 많아, 표에 적힌 10.8%는 정산 시 11.88%로 빠집니다.</li>
+        <li><strong>월 고정비</strong>(쿠팡 서비스 이용료 55,000원 등)는 월 판매량으로 나눠 건당 원가에 반영하세요. 판매량이 적을수록 건당 부담이 커집니다.</li>
+      </ul>
+
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <details class="faq"><summary>손익분기 ROAS는 어떻게 계산하나요?</summary><div class="faq-body">광고비를 쓰기 전 건당 공헌이익(광고 전 순이익)을 광고비로 회수하는 ROAS가 손익분기점입니다. 광고비에 부가세 10%가 포함된다고 보면 손익분기 ROAS(%) = 판매가 ÷ (1.1 × 광고 전 공헌이익) × 100입니다. 예를 들어 판매가 29,900원, 광고 전 공헌이익이 8,000원이면 손익분기 ROAS는 약 340%입니다.</div></details>
+      <details class="faq"><summary>스마트스토어와 쿠팡 수수료는 몇 퍼센트인가요?</summary><div class="faq-body">스마트스토어는 Npay 수수료(영세 1.947% ~ 일반 3.630%, 부가세 포함)와 판매수수료(일반 유입 3%, 판매자 마케팅 링크 유입 1%)가 합해져 2.95%~6.63% 수준입니다. 쿠팡은 카테고리별 판매수수료 4~10.9%(부가세 별도)에 부가세 10%가 더해져 정산 시 10.8% 카테고리는 11.88%가 빠지며, 월 매출 100만원 이상이면 월 서비스 이용료 55,000원(부가세 포함)이 붙습니다. 본인 요율은 각 판매자센터에서 확인 후 입력하세요.</div></details>
+      <details class="faq"><summary>부가세 10%는 마진에 어떻게 반영해야 하나요?</summary><div class="faq-body">고객이 낸 판매가에는 부가세가 포함되어 있어 그중 1/11은 내 돈이 아니라 나중에 낼 부가세입니다. 일반과세자는 매입·수수료·광고비에 붙은 부가세를 매입세액으로 공제하고 차액을 납부하므로, 이 계산기는 공급가(판매가 ÷ 1.1) 기준으로 매출·비용을 정리하고 부가세 납부액을 따로 보여줍니다.</div></details>
+      <details class="faq"><summary>마진율은 판매가 기준인가요 공급가 기준인가요?</summary><div class="faq-body">이 계산기는 두 가지를 모두 보여줍니다. 영업이익률(공급가 기준)은 부가세를 뺀 실제 매출에서 비용을 뺀 비율이고, 결제가 기준 마진율은 고객이 결제한 금액에서 본 비율입니다. 셀러들 사이에서 통용되는 ‘마진율’은 보통 판매가 기준이므로 두 수치를 함께 확인하세요.</div></details>
+      <details class="faq"><summary>목표 마진을 남기려면 판매가를 얼마로 정해야 하나요?</summary><div class="faq-body">이 계산기의 ‘목표 마진 최소 판매가’는 매입원가·수수료율·배송비·광고비·목표 마진율을 넣으면 역산한 값입니다. 판매가(부가세 포함) = 1.1 × (고정비 공급가 합계) ÷ (1 − 수수료율 − 목표 마진율)로 계산합니다(별도 수취 배송비가 있으면 보정).</div></details>
+    </div>
+    <p class="note">※ 이 도구는 참고용 추정 도구이며 세무·법률 자문이 아닙니다. 수수료율·부가세 처리·세금 신고는 실제 계약과 세무 전문가 확인을 따르세요.</p>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer no-print">
+  <div class="container footer-inner">
+    <div>© <span data-year></span> 실무계산소 · 프리랜서·셀러·제조 실무자를 위한 무료 계산기. 계산 결과는 참고용 추정치입니다.</div>
+    <div class="footer-links"><a href="index.html">홈</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = WT.$;
+  var DEFAULTS = {
+    price: 29900, buyCost: 12000, custShip: 0, shipOut: 2500, vatCredit: true,
+    feePreset: '4.95', feeRate: 4.95, fixedMonthly: 0, monthQty: 100,
+    adCost: 0, convRate: 2, packCost: 500, returnRate: 3, returnLoss: 3000, otherCost: 0, targetMargin: 15
+  };
+
+  function calc() {
+    var price = WT.raw('price');
+    var buyCost = WT.raw('buyCost');
+    var custShip = WT.raw('custShip');
+    var shipOut = WT.raw('shipOut');
+    var credit = $('vatCredit').checked;
+    var feeRate = WT.clamp(WT.raw('feeRate'), 0, 90);
+    var fixedMonthly = WT.raw('fixedMonthly');
+    var monthQty = Math.max(1, WT.raw('monthQty') || 1);
+    var adCost = WT.raw('adCost');
+    var convRate = WT.raw('convRate');
+    var packCost = WT.raw('packCost');
+    var returnRate = WT.raw('returnRate');
+    var returnLossUnit = WT.raw('returnLoss');
+    var otherCost = WT.raw('otherCost');
+    var targetMargin = WT.clamp(WT.raw('targetMargin'), 0, 95);
+
+    var D = 1.1;
+    var revSupply = (price + custShip) / D;
+    var outVat = (price + custShip) - revSupply;
+    var buySupply = buyCost / D;
+    var fee = price * feeRate / 100;
+    var feeSupply = fee / D;
+    var shipSupply = shipOut / D;
+    var adSupply = adCost / D;
+    var packSupply = packCost / D;
+    var fixedPerUnit = fixedMonthly / monthQty;
+    var fixedSupply = fixedPerUnit / D;
+    var retLoss = returnLossUnit * returnRate / 100;
+    var retSupply = retLoss / D;
+    var otherSupply = otherCost / D;
+
+    var inVat = 0;
+    if (credit) {
+      inVat = (buyCost - buySupply) + (fee - feeSupply) + (shipOut - shipSupply) + (adCost - adSupply) + (packCost - packSupply) + (fixedPerUnit - fixedSupply) + (retLoss - retSupply) + (otherCost - otherSupply);
+    }
+    var vatPay = credit ? (outVat - inVat) : outVat;
+
+    // 공제 미적용 시(간이 등) 비용은 부가세 포함 금액을 그대로 원가로 처리
+    var cBuy = credit ? buySupply : buyCost;
+    var cFee = credit ? feeSupply : fee;
+    var cShip = credit ? shipSupply : shipOut;
+    var cAd = credit ? adSupply : adCost;
+    var cPack = credit ? packSupply : packCost;
+    var cFixed = credit ? fixedSupply : fixedPerUnit;
+    var cRet = credit ? retSupply : retLoss;
+    var cOther = credit ? otherSupply : otherCost;
+
+    var profit = revSupply - cBuy - cFee - cShip - cAd - cPack - cFixed - cRet - cOther;
+    var marginSupply = revSupply > 0 ? profit / revSupply * 100 : 0;
+    var marginGross = (price + custShip) > 0 ? profit / (price + custShip) * 100 : 0;
+
+    var contribution = profit + cAd; // 광고 전 공헌이익 (공급가 기준)
+    // 손익분기 ROAS: 광고비(VAT 포함) X → 비용 X/1.1. X/1.1 = contribution → X = 1.1*contribution
+    var beRoas = contribution > 0 && price > 0 ? price / (1.1 * contribution) * 100 : null;
+    var curRoas = adCost > 0 ? price / adCost * 100 : null;
+    var beCpc = contribution > 0 ? contribution * convRate / 100 : 0; // 부가세 별도 기준 클릭당 상한
+    var settle = price + custShip - fee; // 마켓 정산금(통장 입금, 수수료 차감 후)
+
+    // 목표 마진 최소 판매가 역산 (수수료는 상품 판매가에만 부과)
+    // profit = SP(1-f) + SS - F = m(SP + SS) → SP(1 - f - m) = F - SS(1-m)
+    var F = cBuy + cShip + cAd + cPack + cFixed + cRet + cOther;
+    var SS = custShip / D;
+    var f = feeRate / 100;
+    var minPrice = null;
+    var denom = 1 - f - targetMargin / 100;
+    if (denom > 0.0001) {
+      var SP = (F - SS * (1 - targetMargin / 100)) / denom;
+      if (SP > 0) minPrice = Math.ceil(SP * 1.1 / 100) * 100;
+    }
+
+    return {
+      price: price, custShip: custShip, revSupply: revSupply, outVat: outVat, inVat: inVat, vatPay: vatPay,
+      buySupply: cBuy, fee: cFee, ship: cShip, ad: cAd, pack: cPack, fixed: cFixed, ret: cRet, other: cOther,
+      feeRaw: fee, profit: profit, marginSupply: marginSupply, marginGross: marginGross,
+      contribution: contribution, beRoas: beRoas, curRoas: curRoas, beCpc: beCpc, settle: settle,
+      minPrice: minPrice, targetMargin: targetMargin, feeRate: feeRate, returnRate: returnRate,
+      adRaw: adCost, credit: credit, fixedMonthly: fixedMonthly, monthQty: monthQty
+    };
+  }
+
+  function renderBars(r) {
+    var items = [['매입원가', r.buySupply], ['마켓 수수료', r.fee], ['배송비', r.ship], ['광고비', r.ad], ['포장·부자재', r.pack], ['반품·불량', r.ret], ['고정비', r.fixed], ['기타', r.other]];
+    var max = 1;
+    for (var i = 0; i < items.length; i++) if (items[i][1] > max) max = items[i][1];
+    var html = '';
+    for (var j = 0; j < items.length; j++) {
+      var w = Math.round(items[j][1] / max * 100);
+      html += '<div class="bar-item"><span>' + items[j][0] + '</span><span class="track"><span style="width:' + w + '%"></span></span><span class="val">' + WT.won(items[j][1]) + '</span></div>';
+    }
+    $('barList').innerHTML = html;
+  }
+
+  function render() {
+    var r = calc();
+    var v = $('bigValue');
+    v.textContent = WT.won(r.profit);
+    v.className = 'value ' + (r.profit >= 0 ? '' : '');
+    if (r.profit < 0) v.style.color = 'var(--danger)'; else v.style.color = '';
+    $('bigSub').textContent = '마진율(공급가 기준) ' + WT.pct(r.marginSupply, 1) + ' · 결제가 기준 ' + WT.pct(r.marginGross, 1) + (r.profit < 0 ? ' · ⚠️ 팔수록 손해' : '');
+
+    $('rRevSupply').textContent = WT.won(r.revSupply);
+    $('rBuy').textContent = WT.won(r.buySupply);
+    $('rFeeTag').textContent = '(' + WT.pct(r.feeRate, 2) + ')';
+    $('rFee').textContent = WT.won(r.fee);
+    $('rShip').textContent = WT.won(r.ship);
+    $('rAd').textContent = WT.won(r.ad);
+    $('rPack').textContent = WT.won(r.pack);
+    $('rReturnTag').textContent = '(' + WT.pct(r.returnRate, 1) + ')';
+    $('rReturn').textContent = WT.won(r.ret);
+    $('rFixed').textContent = WT.won(r.fixed);
+    $('rOther').textContent = WT.won(r.other);
+    $('rVat').textContent = WT.won(r.vatPay);
+    var pf = $('rProfit');
+    pf.textContent = WT.won(r.profit);
+    pf.className = 'v ' + (r.profit >= 0 ? 'pos' : 'neg');
+    $('rMargin').textContent = WT.pct(r.marginSupply, 1) + ' / ' + WT.pct(r.marginGross, 1);
+    $('rSettle').textContent = WT.won(r.settle);
+
+    $('rContribution').textContent = WT.won(r.contribution);
+    $('rBeroas').textContent = r.beRoas == null ? '— (공헌이익 0 이하)' : WT.pct(r.beRoas, 0);
+    $('rCurRoas').textContent = r.curRoas == null ? '— (광고비 0원)' : WT.pct(r.curRoas, 0) + (r.beRoas != null ? (r.curRoas >= r.beRoas ? ' · ✅ 흑자' : ' · ⚠️ 손해') : '');
+    $('rBecpc').textContent = r.beCpc > 0 ? WT.won(r.beCpc) + ' (VAT 별도)' : '—';
+
+    if (r.minPrice != null) {
+      $('rMinPrice').textContent = WT.won(r.minPrice) + ' (VAT 포함) · 목표 마진 ' + WT.pct(r.targetMargin, 0);
+    } else {
+      $('rMinPrice').textContent = '수수료율과 목표 마진의 합이 100%를 넘어 계산할 수 없습니다.';
+    }
+    renderBars(r);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var inputs = document.querySelectorAll('input, select');
+    for (var i = 0; i < inputs.length; i++) {
+      inputs[i].addEventListener('input', render);
+      inputs[i].addEventListener('change', render);
+    }
+    $('feePreset').addEventListener('change', function () {
+      if (this.value !== 'custom') { $('feeRate').value = this.value; render(); }
+    });
+    $('feeRate').addEventListener('input', function () {
+      var cur = String(WT.raw('feeRate'));
+      var found = false;
+      var opts = $('feePreset').options;
+      for (var j = 0; j < opts.length; j++) {
+        if (opts[j].value === cur) { $('feePreset').value = opts[j].value; found = true; break; }
+      }
+      if (!found) $('feePreset').value = 'custom';
+    });
+    $('resetBtn').addEventListener('click', function () {
+      for (var key in DEFAULTS) {
+        if (!Object.prototype.hasOwnProperty.call(DEFAULTS, key)) continue;
+        var el = $(key);
+        if (!el) continue;
+        if (el.type === 'checkbox') el.checked = !!DEFAULTS[key];
+        else el.value = DEFAULTS[key];
+      }
+      render();
+    });
+    render();
+  });
+})();
+</script>
+</body>
+</html>

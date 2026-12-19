@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D프린터 출력 원가 계산기 · 고객용 견적서(PDF 인쇄) 생성기 | 실무계산소</title>
+<meta name="description" content="3D프린팅 재료비·전기비·감가상각·후가공 인건비·실패율·마진율을 입력하면 개당 원가와 부가세 포함 견적가를 자동 계산하고, 고객에게 바로 보낼 수 있는 견적서를 인쇄하거나 PDF로 저장합니다. FDM·레진·MJF 실무용 무료 도구.">
+<meta name="keywords" content="3D프린터 원가 계산기, 3D프린팅 견적서, 3D프린터 출력 단가, MJF 원가, 레진 원가, 3D프린팅 단가 계산, 견적서 PDF">
+<link rel="canonical" href="https://suddenly8811.github.io/3dprint-cost.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="실무계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="3D프린터 출력 원가 계산기 & 고객용 견적서(PDF 인쇄) 생성기">
+<meta property="og:description" content="재료·전기·감가·후가공·실패율·마진을 넣으면 개당 원가와 VAT 포함 견적가가 나오고, 견적서를 바로 인쇄/PDF 저장할 수 있습니다.">
+<meta property="og:url" content="https://suddenly8811.github.io/3dprint-cost.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="3D프린터 출력 원가 계산기 & 견적서 생성기 | 실무계산소">
+<meta name="twitter:description" content="출력 원가와 부가세 포함 견적가를 계산하고 고객용 견적서를 PDF로 인쇄하세요.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "3D프린터 출력 원가 계산기 & 견적서 생성기",
+  "url": "https://suddenly8811.github.io/3dprint-cost.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "3D프린팅 재료비, 전기비, 장비 감가상각, 후가공 인건비, 실패율, 마진율을 반영해 개당 원가와 부가세 포함 견적가를 계산하고 고객용 견적서를 인쇄·PDF 저장하는 무료 웹 도구.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "재료비·전기비·감가상각·인건비·후가공비 분해 계산",
+    "실패율 보정 원가와 마진율 기반 견적가 계산",
+    "부가세 포함/별도 견적가 자동 계산",
+    "브라우저에서 견적서 인쇄 및 PDF 저장"
+  ],
+  "publisher": { "@type": "Organization", "name": "실무계산소", "url": "https://suddenly8811.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "3D프린팅 원가에서 실패율은 어떻게 반영해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "실패한 출력물은 재료와 시간이 모두 다시 들어가므로 기본 원가를 (1 − 실패율)로 나누는 방식이 실제와 가깝습니다. 예를 들어 실패율이 10%라면 성공 1개를 만들기 위해 평균 1.11개의 원가를 지불하는 것과 같습니다. 이 계산기는 소계 원가 ÷ (1 − 실패율)로 보정합니다." } },
+    { "@type": "Question", "name": "마진율은 원가 기준인가요 판매가 기준인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 계산기의 마진율은 판매가(공급가) 기준입니다. 견적가 = 보정 원가 ÷ (1 − 마진율)로 계산합니다. 원가에 단순히 비율을 곱하는 방식(원가 × 1.3)은 판매가 기준 마진율로는 23.1%밖에 되지 않으므로 주의하세요." } },
+    { "@type": "Question", "name": "장비 감가상각은 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "장비 구입가를 내용연수 동안의 총 가동시간으로 나눠 시간당 감가상각비를 구하고, 여기에 출력 시간을 곱합니다. 예를 들어 500만원 장비를 10,000시간 사용한다면 시간당 500원, 5시간 출력이면 2,500원입니다." } },
+    { "@type": "Question", "name": "견적가에 부가세는 포함해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "상대가 사업자라면 공급가액과 부가세(10%)를 분리한 견적서(세금계산서 발행 가능)를, 개인 고객이라면 부가세 포함 총액을 보여주는 것이 일반적입니다. 이 계산기는 두 금액을 모두 표시하므로 견적서 양식에 맞게 인쇄 옵션을 선택해 쓰세요." } },
+    { "@type": "Question", "name": "소량 출력 견적은 단가를 어떻게 정해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "1개 견적에는 세팅 시간(슬라이싱, 베드 준비, 장비 예열)과 소재 로스가 크게 들어갑니다. 소량 주문은 최소 견적 단가(예: 1만~3만원)를 두거나, 세팅비를 별도 항목으로 추가해 시간이 많이 드는 소량 작업의 마진이 깎이지 않게 하는 것이 좋습니다." } }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "실무계산소", "item": "https://suddenly8811.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "3D프린팅 원가·견적서 생성기", "item": "https://suddenly8811.github.io/3dprint-cost.html" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header no-print">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">🧮</span>실무계산소</a>
+    <nav class="site-nav" aria-label="주요 도구">
+      <a href="3dprint-cost.html">3D프린팅 견적</a>
+      <a href="seller-margin.html">셀러 마진·ROAS</a>
+      <a href="yearend-tax.html">연말정산 카드</a>
+      <a href="freelance-tax.html">프리랜서 세금</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button id="themeToggle" class="theme-btn" type="button" aria-label="다크 모드로 전환">🌙</button>
+  </div>
+</header>
+
+<main>
+<div class="container">
+  <p class="breadcrumb no-print"><a href="index.html">홈</a><span>›</span>3D프린팅 원가·견적서 생성기</p>
+
+  <section class="hero no-print">
+    <span class="eyebrow">제조·3D프린팅 실무</span>
+    <h1>3D프린팅 출력 원가 계산기<br>+ 고객용 견적서 생성기</h1>
+    <p class="lead">재료비, 출력 시간, 전기료, 장비 감가상각, 후가공 인건비, 실패율, 마진율을 넣으면 <strong>개당 원가</strong>와 <strong>부가세 포함 견적가</strong>가 바로 계산됩니다. 아래 견적서 칸을 채우고 <strong>‘견적서 인쇄 / PDF 저장’</strong>을 누르면 고객에게 보낼 수 있는 A4 견적서가 그대로 출력됩니다.</p>
+  </section>
+
+  <section class="section no-print">
+    <div class="calc-layout">
+      <div class="calc-panel">
+        <fieldset>
+          <legend>1. 출력 사양</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="matPreset">재료 프리셋</label>
+              <div class="input-wrap">
+                <select id="matPreset">
+                  <option value="25000">PLA (약 25,000원/kg)</option>
+                  <option value="30000">PETG (약 30,000원/kg)</option>
+                  <option value="28000">ABS (약 28,000원/kg)</option>
+                  <option value="45000">ASA (약 45,000원/kg)</option>
+                  <option value="55000">TPU (약 55,000원/kg)</option>
+                  <option value="60000">나일론 PA (약 60,000원/kg)</option>
+                  <option value="70000">레진 표준 (약 70,000원/kg)</option>
+                  <option value="120000">MJF/SLS PA12 파우더 (약 120,000원/kg)</option>
+                  <option value="custom">직접 입력</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="matPrice">재료 단가</label>
+              <div class="input-wrap">
+                <input id="matPrice" class="has-unit" type="number" min="0" step="100" value="25000" inputmode="numeric">
+                <span class="unit">원/kg</span>
+              </div>
+              <span class="hint">실제 구매 단가(부가세 포함)로 수정하세요.</span>
+            </div>
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="weight">출력 무게(서포트 포함)</label>
+              <div class="input-wrap">
+                <input id="weight" class="has-unit" type="number" min="0" step="1" value="120" inputmode="decimal">
+                <span class="unit">g</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="hours">출력 시간</label>
+              <div class="input-wrap">
+                <input id="hours" class="has-unit" type="number" min="0" step="0.1" value="4.5" inputmode="decimal">
+                <span class="unit">시간</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="qty">수량</label>
+              <div class="input-wrap">
+                <input id="qty" class="has-unit" type="number" min="1" step="1" value="1" inputmode="numeric">
+                <span class="unit">개</span>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. 전기·장비 감가상각</legend>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="powerW">프린터 소비전력</label>
+              <div class="input-wrap">
+                <input id="powerW" class="has-unit" type="number" min="0" step="10" value="150" inputmode="numeric">
+                <span class="unit">W</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="elecRate">전기요금 단가</label>
+              <div class="input-wrap">
+                <input id="elecRate" class="has-unit" type="number" min="0" step="10" value="150" inputmode="numeric">
+                <span class="unit">원/kWh</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="machinePrice">장비 구입가</label>
+              <div class="input-wrap">
+                <input id="machinePrice" class="has-unit" type="number" min="0" step="10000" value="5000000" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="lifeHours">장비 내용연수(총 가동시간)</label>
+            <div class="input-wrap">
+              <input id="lifeHours" class="has-unit" type="number" min="1" step="100" value="10000" inputmode="numeric">
+              <span class="unit">시간</span>
+            </div>
+            <span class="hint">시간당 감가상각비 = 장비 구입가 ÷ 총 가동시간. 예: 500만원 ÷ 10,000시간 = 500원/시간.</span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. 후가공·인건비</legend>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="postMin">후가공·포장 시간</label>
+              <div class="input-wrap">
+                <input id="postMin" class="has-unit" type="number" min="0" step="1" value="15" inputmode="numeric">
+                <span class="unit">분/개</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="wage">작업 시급</label>
+              <div class="input-wrap">
+                <input id="wage" class="has-unit" type="number" min="0" step="500" value="15000" inputmode="numeric">
+                <span class="unit">원/시간</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="postCost">후가공·소모품비</label>
+              <div class="input-wrap">
+                <input id="postCost" class="has-unit" type="number" min="0" step="100" value="0" inputmode="numeric">
+                <span class="unit">원/개</span>
+              </div>
+              <span class="hint">서포트 제거 재료, 도색, 포장재, 노즐 소모 등</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. 실패율·마진율</legend>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="failRate">실패율</label>
+              <div class="input-wrap">
+                <input id="failRate" class="has-unit" type="number" min="0" max="90" step="1" value="5" inputmode="decimal">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="marginRate">목표 마진율</label>
+              <div class="input-wrap">
+                <input id="marginRate" class="has-unit" type="number" min="0" max="95" step="1" value="30" inputmode="decimal">
+                <span class="unit">%</span>
+              </div>
+              <span class="hint">판매가(공급가) 기준</span>
+            </div>
+            <div class="field">
+              <label for="minUnit">최소 견적가(선택)</label>
+              <div class="input-wrap">
+                <input id="minUnit" class="has-unit" type="number" min="0" step="1000" value="0" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">소량 작업 보호용 하한선</span>
+            </div>
+          </div>
+          <label class="check"><input id="vatOn" type="checkbox" checked> 견적가에 부가세 10% 포함 표시 (개인 고객용) — 해제하면 VAT 별도 금액만 강조</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>5. 견적서 정보 (인쇄용)</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="qCompany">업체명(상호)</label>
+              <div class="input-wrap"><input id="qCompany" type="text" value="" placeholder="예: 영민 3D테크" maxlength="60"></div>
+            </div>
+            <div class="field">
+              <label for="qBizNo">사업자등록번호</label>
+              <div class="input-wrap"><input id="qBizNo" type="text" value="" placeholder="000-00-00000" maxlength="20"></div>
+            </div>
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="qCeo">대표자</label>
+              <div class="input-wrap"><input id="qCeo" type="text" value="" placeholder="대표자명" maxlength="30"></div>
+            </div>
+            <div class="field">
+              <label for="qTel">연락처</label>
+              <div class="input-wrap"><input id="qTel" type="text" value="" placeholder="010-0000-0000" maxlength="30"></div>
+            </div>
+            <div class="field">
+              <label for="qEmail">이메일</label>
+              <div class="input-wrap"><input id="qEmail" type="text" value="" placeholder="name@example.com" maxlength="60"></div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="qCustomer">고객명 / 담당자</label>
+              <div class="input-wrap"><input id="qCustomer" type="text" value="" placeholder="예: ○○주식회사 김담당" maxlength="60"></div>
+            </div>
+            <div class="field">
+              <label for="qProject">프로젝트명</label>
+              <div class="input-wrap"><input id="qProject" type="text" value="" placeholder="예: 케이스 시제품 1차" maxlength="60"></div>
+            </div>
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="qItem">품명</label>
+              <div class="input-wrap"><input id="qItem" type="text" value="3D프린팅 출력물" maxlength="60"></div>
+            </div>
+            <div class="field">
+              <label for="qSpec">규격·재료</label>
+              <div class="input-wrap"><input id="qSpec" type="text" value="" placeholder="예: PLA, 120g, 4.5h" maxlength="60"></div>
+            </div>
+            <div class="field">
+              <label for="qNo">견적번호</label>
+              <div class="input-wrap"><input id="qNo" type="text" value="" maxlength="30"></div>
+            </div>
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="qDate">견적일</label>
+              <div class="input-wrap"><input id="qDate" type="date"></div>
+            </div>
+            <div class="field">
+              <label for="qValidDays">유효기간</label>
+              <div class="input-wrap">
+                <input id="qValidDays" class="has-unit" type="number" min="1" step="1" value="14" inputmode="numeric">
+                <span class="unit">일</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="qDelivery">납기</label>
+              <div class="input-wrap"><input id="qDelivery" type="text" value="발주 후 5영업일" maxlength="40"></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="qPay">결제조건</label>
+            <div class="input-wrap"><input id="qPay" type="text" value="견적 확정 시 50% 선금, 납품 후 잔금" maxlength="60"></div>
+          </div>
+          <div class="field">
+            <label for="qNotes">비고</label>
+            <div class="input-wrap"><input id="qNotes" type="text" value="출력물 특성상 미세한 층 결·색상 편차가 있을 수 있습니다." maxlength="120"></div>
+          </div>
+        </fieldset>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button" id="printBtn">🖨 견적서 인쇄 / PDF 저장</button>
+          <button class="btn btn-ghost" type="button" id="resetBtn">↺ 기본값으로 초기화</button>
+          <button class="btn btn-ghost" type="button" id="saveBtn">💾 업체·견적 정보 저장</button>
+        </div>
+        <p class="note">업체 정보는 이 브라우저에만 저장됩니다. 인쇄 창에서 대상 프린터를 ‘PDF로 저장’으로 고르면 견적서가 PDF 파일로 저장됩니다.</p>
+      </div>
+
+      <div class="result-panel">
+        <div class="big-result">
+          <div class="label" id="bigLabel">개당 견적가 (부가세 포함)</div>
+          <div class="value" id="bigValue">—</div>
+          <div class="sub" id="bigSub">—</div>
+        </div>
+
+        <div class="kv"><span class="k">재료비</span><span class="v" id="rMat">—</span></div>
+        <div class="kv"><span class="k">전기비</span><span class="v" id="rElec">—</span></div>
+        <div class="kv"><span class="k">장비 감가상각</span><span class="v" id="rDep">—</span></div>
+        <div class="kv"><span class="k">후가공 인건비</span><span class="v" id="rLabor">—</span></div>
+        <div class="kv"><span class="k">후가공·소모품비</span><span class="v" id="rPost">—</span></div>
+        <div class="kv"><span class="k">소계 원가</span><span class="v" id="rSum">—</span></div>
+        <div class="kv"><span class="k">실패율 보정 원가 <span class="tiny muted" id="rFailTag"></span></span><span class="v" id="rCost">—</span></div>
+        <div class="kv"><span class="k">마진 <span class="tiny muted" id="rMarginTag"></span></span><span class="v pos" id="rMargin">—</span></div>
+        <div class="kv"><span class="k">공급가 (VAT 별도)</span><span class="v" id="rSupply">—</span></div>
+        <div class="kv"><span class="k">부가세 10%</span><span class="v" id="rVat">—</span></div>
+        <div class="kv total"><span class="k">개당 견적가 (VAT 포함)</span><span class="v" id="rGross">—</span></div>
+        <div class="kv"><span class="k">총 견적가 (VAT 포함 · 수량 반영)</span><span class="v" id="rTotal">—</span></div>
+
+        <h3 style="margin-top:16px">원가 구성</h3>
+        <div class="bar-list" id="barList"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-accent" type="button" id="previewBtn">견적서 미리보기 ↓</button>
+        </div>
+        <p class="note">계산 결과는 입력하신 단가·조건에 따른 추정치입니다. 실제 세금·부가세 신고는 세무 전문가와 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 인쇄용 견적서 미리보기 -->
+  <section class="section print-area" id="quoteArea">
+    <div class="quote-preview-wrap">
+      <h3 class="no-print">📄 견적서 미리보기 <span class="badge brand">A4 인쇄·PDF 저장용</span></h3>
+      <div class="quote-sheet" id="quoteSheet">
+        <div class="quote-head">
+          <h2>견 적 서</h2>
+          <div class="meta">
+            견적번호: <span id="qNoOut">—</span><br>
+            견적일: <span id="qDateOut">—</span><br>
+            유효기간: <span id="qValidOut">—</span>까지
+          </div>
+        </div>
+        <div class="quote-to">수신: <strong id="qCustomerOut">고객명</strong> 귀하</div>
+        <div class="quote-seller">
+          <strong id="qCompanyOut">업체명</strong> · 사업자등록번호 <span id="qBizNoOut">—</span> · 대표 <span id="qCeoOut">—</span><br>
+          연락처 <span id="qTelOut">—</span> · 이메일 <span id="qEmailOut">—</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%">품명 / 프로젝트</th>
+              <th style="width:18%">규격·재료</th>
+              <th style="width:7%">수량</th>
+              <th class="num" style="width:15%">단가(VAT 별도)</th>
+              <th class="num" style="width:13%">공급가액</th>
+              <th class="num" style="width:10%">부가세</th>
+              <th class="num" style="width:13%">합계(VAT 포함)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong id="qItemOut">3D프린팅 출력물</strong><br><span id="qProjectOut" class="tiny">프로젝트: —</span></td>
+              <td id="qSpecOut">—</td>
+              <td id="qQtyOut">1</td>
+              <td class="num" id="qUnitOut">—</td>
+              <td class="num" id="qTotalSupplyOut">—</td>
+              <td class="num" id="qTotalVatOut">—</td>
+              <td class="num" id="qTotalGrossOut">—</td>
+            </tr>
+            <tr class="quote-total">
+              <td colspan="4">합계 (국내 공급가액 / 부가세 / 청구금액)</td>
+              <td class="num" id="qSumSupplyOut">—</td>
+              <td class="num" id="qSumVatOut">—</td>
+              <td class="num" id="qSumGrossOut">—</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="quote-notes">
+          <strong>납기:</strong> <span id="qDeliveryOut">—</span>
+          <strong style="margin-left:14px">결제조건:</strong> <span id="qPayOut">—</span>
+          <br><strong>비고:</strong> <span id="qNotesOut">—</span>
+        </div>
+        <div class="quote-foot">본 견적서의 유효기간은 <span id="qValidOut2">—</span>까지이며, 세금계산서는 요청 시 발행합니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 설명 콘텐츠 -->
+  <section class="section no-print">
+    <div class="prose">
+      <h2>3D프린팅 출력 원가 계산 원리</h2>
+      <p>3D프린팅 견적에서 자주 새는 돈은 재료비가 아니라 <strong>전기비, 장비 감가, 후가공 시간, 실패 재출력</strong>입니다. 재료비는 전체 원가의 20~40%에 불과한 경우가 많아, “필라멘트 무게 × 단가 + 조금”으로 견적을 내면 장비가 두 대 세 대일수록 손익이 어긋납니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>원가 항목</th><th>계산식</th><th>예시</th></tr></thead>
+          <tbody>
+            <tr><td>재료비</td><td>출력 무게(g) ÷ 1,000 × 재료 단가(원/kg)</td><td>120g × 25,000원/kg = 3,000원</td></tr>
+            <tr><td>전기비</td><td>출력 시간 × 소비전력(W) ÷ 1,000 × 전기요금(원/kWh)</td><td>4.5h × 150W ÷ 1,000 × 150원 = 101원</td></tr>
+            <tr><td>감가상각</td><td>출력 시간 × (장비 구입가 ÷ 총 가동시간)</td><td>4.5h × 500원/h = 2,250원</td></tr>
+            <tr><td>후가공 인건비</td><td>후가공 시간(분) ÷ 60 × 시급</td><td>15분 ÷ 60 × 15,000원 = 3,750원</td></tr>
+            <tr><td>후가공·소모품비</td><td>서포트 제거 재료, 도색, 포장재, 노즐 등 직접 입력</td><td>—</td></tr>
+            <tr><td>보정 원가</td><td>소계 원가 ÷ (1 − 실패율)</td><td>9,101원 ÷ 0.95 = 9,580원</td></tr>
+            <tr><td>공급가(견적가)</td><td>보정 원가 ÷ (1 − 마진율)</td><td>9,580원 ÷ 0.70 = 13,686원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">※ 위 예시는 기본값 기준의 단순 계산이며, 실제 화면의 반올림(10원 단위)에 따라 몇 원 차이가 날 수 있습니다.</p>
+
+      <h2>실무에서 바로 쓰는 견적 팁</h2>
+      <ul>
+        <li><strong>마진율은 판매가 기준으로 잡으세요.</strong> 원가 × 1.3은 판매가 기준 마진 23.1%에 불과합니다. 목표 마진 30%라면 원가를 0.7로 나눠야 합니다.</li>
+        <li><strong>실패율은 과거 실제 데이터로.</strong> 신규 소재·형상은 5~15%, 길쭉한 서포트가 많은 형상은 더 높게 잡습니다. 실패한 출력물은 재료·전기·시간을 모두 다시 쓰므로 <code>÷ (1 − 실패율)</code>로 보정합니다.</li>
+        <li><strong>소량은 최소 견적가를 두세요.</strong> 1개 주문에는 슬라이싱, 세팅, 베드 준비, 예열·냉각 시간이 추가로 듭니다. ‘최소 견적가’ 칸에 하한(예: 15,000~30,000원)을 넣으면 소량 작업의 마진이 깎이지 않습니다.</li>
+        <li><strong>장비 감가는 총 가동시간으로.</strong> 500만원 장비를 3년간 매달 100시간 쓴다면 총 3,600시간 → 시간당 약 1,389원입니다. 가동률이 낮아질수록 시간당 감가는 커집니다.</li>
+        <li><strong>MJF·SLS는 포장·서포트·파우더 회수 비용</strong>을 후가공·소모품비에 넣고, FDM·레진은 서포트 제거 인건비를 후가공 시간에 반영하세요.</li>
+        <li><strong>부가세 처리.</strong> 상대가 사업자면 공급가액과 부가세를 분리해 세금계산서 발행이 가능한 견적서를, 개인 고객이면 부가세 포함 총액을 보여주세요.</li>
+      </ul>
+
+      <h2>견적서에 꼭 들어가야 할 항목</h2>
+      <ul>
+        <li>견적번호·견적일·유효기간 (유실 방지를 위해 2주 이내 권장)</li>
+        <li>공급자 상호, 사업자등록번호, 대표자, 연락처·이메일</li>
+        <li>품명, 규격·재료, 수량, 단가(공급가액), 부가세, 합계</li>
+        <li>납기와 결제조건, 수정 횟수·도면 제공 조건, 출력물 특성에 따른 오차 안내</li>
+      </ul>
+
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <details class="faq"><summary>3D프린팅 원가에서 실패율은 어떻게 반영해야 하나요?</summary><div class="faq-body">실패한 출력물은 재료와 시간이 모두 다시 들어가므로 기본 원가를 (1 − 실패율)로 나누는 방식이 실제와 가깝습니다. 예를 들어 실패율이 10%라면 성공 1개를 만들기 위해 평균 1.11개의 원가를 지불하는 것과 같습니다. 이 계산기는 소계 원가 ÷ (1 − 실패율)로 보정합니다.</div></details>
+      <details class="faq"><summary>마진율은 원가 기준인가요 판매가 기준인가요?</summary><div class="faq-body">이 계산기의 마진율은 판매가(공급가) 기준입니다. 견적가 = 보정 원가 ÷ (1 − 마진율)로 계산합니다. 원가에 단순히 비율을 곱하는 방식(원가 × 1.3)은 판매가 기준 마진율로는 23.1%밖에 되지 않으므로 주의하세요.</div></details>
+      <details class="faq"><summary>장비 감가상각은 어떻게 계산하나요?</summary><div class="faq-body">장비 구입가를 내용연수 동안의 총 가동시간으로 나눠 시간당 감가상각비를 구하고, 여기에 출력 시간을 곱합니다. 예를 들어 500만원 장비를 10,000시간 사용한다면 시간당 500원, 5시간 출력이면 2,500원입니다.</div></details>
+      <details class="faq"><summary>견적가에 부가세는 포함해야 하나요?</summary><div class="faq-body">상대가 사업자라면 공급가액과 부가세(10%)를 분리한 견적서(세금계산서 발행 가능)를, 개인 고객이라면 부가세 포함 총액을 보여주는 것이 일반적입니다. 이 계산기는 두 금액을 모두 표시하므로 견적서 양식에 맞게 인쇄 옵션을 선택해 쓰세요.</div></details>
+      <details class="faq"><summary>소량 출력 견적은 단가를 어떻게 정해야 하나요?</summary><div class="faq-body">1개 견적에는 세팅 시간(슬라이싱, 베드 준비, 장비 예열)과 소재 로스가 크게 들어갑니다. 소량 주문은 최소 견적 단가(예: 1만~3만원)를 두거나, 세팅비를 별도 항목으로 추가해 시간이 많이 드는 소량 작업의 마진이 깎이지 않게 하는 것이 좋습니다.</div></details>
+    </div>
+    <p class="note">※ 이 도구는 참고용 추정 도구이며 세무·법률 자문이 아닙니다. 단가·요율은 실제 계약·고시 기준으로 확인하세요.</p>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer no-print">
+  <div class="container footer-inner">
+    <div>© <span data-year></span> 실무계산소 · 프리랜서·셀러·제조 실무자를 위한 무료 계산기. 계산 결과는 참고용 추정치입니다.</div>
+    <div class="footer-links"><a href="index.html">홈</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = WT.$;
+
+  var STORE_KEY = 'silmu-3dprint-info';
+  var DEFAULTS = {
+    matPreset: '25000', matPrice: 25000, weight: 120, hours: 4.5, qty: 1,
+    powerW: 150, elecRate: 150, machinePrice: 5000000, lifeHours: 10000,
+    postMin: 15, wage: 15000, postCost: 0, failRate: 5, marginRate: 30, minUnit: 0, vatOn: true
+  };
+  var INFO_IDS = ['qCompany','qBizNo','qCeo','qTel','qEmail','qCustomer','qProject','qItem','qSpec','qNo','qDate','qValidDays','qDelivery','qPay','qNotes'];
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dateStr(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+
+  function initDates() {
+    var today = new Date();
+    if (!$('qDate').value) $('qDate').value = dateStr(today);
+    if (!$('qNo').value) $('qNo').value = 'Q-' + today.getFullYear() + pad(today.getMonth() + 1) + pad(today.getDate()) + '-001';
+  }
+
+  function compute() {
+    var matPrice = WT.raw('matPrice');
+    var weight = WT.raw('weight');
+    var hours = WT.raw('hours');
+    var qty = Math.max(1, Math.floor(WT.raw('qty') || 1));
+    var powerW = WT.raw('powerW');
+    var elecRate = WT.raw('elecRate');
+    var machinePrice = WT.raw('machinePrice');
+    var lifeHours = Math.max(1, WT.raw('lifeHours'));
+    var postMin = WT.raw('postMin');
+    var wage = WT.raw('wage');
+    var postCost = WT.raw('postCost');
+    var failRate = WT.clamp(WT.raw('failRate'), 0, 90);
+    var marginRate = WT.clamp(WT.raw('marginRate'), 0, 95);
+    var minUnit = WT.raw('minUnit');
+
+    var mat = weight / 1000 * matPrice;
+    var elec = hours * powerW / 1000 * elecRate;
+    var dep = hours * (machinePrice / lifeHours);
+    var labor = postMin / 60 * wage;
+    var subtotal = mat + elec + dep + labor + postCost;
+    var cost = subtotal / (1 - failRate / 100);
+    var rawSupply = cost / (1 - marginRate / 100);
+    // 10원 단위 올림, 최소 견적가 하한 적용
+    var supply = Math.ceil(rawSupply / 10) * 10;
+    if (minUnit > supply) supply = Math.ceil(minUnit / 10) * 10;
+    var vat = Math.round(supply * 0.1);
+    var gross = supply + vat;
+    var totalSupply = supply * qty;
+    var totalVat = vat * qty;
+    var totalGross = gross * qty;
+
+    return {
+      mat: mat, elec: elec, dep: dep, labor: labor, postCost: postCost, subtotal: subtotal,
+      cost: cost, margin: supply - cost, supply: supply, vat: vat, gross: gross,
+      qty: qty, totalSupply: totalSupply, totalVat: totalVat, totalGross: totalGross,
+      failRate: failRate, marginRate: marginRate, vatOn: $('vatOn').checked, minApplied: minUnit > rawSupply
+    };
+  }
+
+  function renderBars(r) {
+    var items = [
+      ['재료비', r.mat], ['전기비', r.elec], ['감가상각', r.dep], ['인건비', r.labor], ['후가공·소모품', r.postCost]
+    ];
+    var max = Math.max(1, r.mat, r.elec, r.dep, r.labor, r.postCost);
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+      var w = Math.round(items[i][1] / max * 100);
+      html += '<div class="bar-item"><span>' + items[i][0] + '</span><span class="track"><span style="width:' + w + '%"></span></span><span class="val">' + WT.won(items[i][1]) + '</span></div>';
+    }
+    $('barList').innerHTML = html;
+  }
+
+  function render() {
+    var r = compute();
+    $('bigLabel').textContent = r.vatOn ? '개당 견적가 (부가세 포함)' : '개당 견적가 (부가세 별도)';
+    $('bigValue').textContent = WT.won(r.vatOn ? r.gross : r.supply);
+    $('bigSub').textContent = '공급가 ' + WT.won(r.supply) + ' + 부가세 ' + WT.won(r.vat) + ' · 수량 ' + r.qty + '개 총 ' + WT.won(r.totalGross);
+
+    $('rMat').textContent = WT.won(r.mat);
+    $('rElec').textContent = WT.won(r.elec);
+    $('rDep').textContent = WT.won(r.dep);
+    $('rLabor').textContent = WT.won(r.labor);
+    $('rPost').textContent = WT.won(r.postCost);
+    $('rSum').textContent = WT.won(r.subtotal);
+    $('rFailTag').textContent = '(' + WT.pct(r.failRate, 1) + ' 반영)';
+    $('rCost').textContent = WT.won(r.cost);
+    $('rMarginTag').textContent = '(' + WT.pct(r.marginRate, 1) + ' 기준' + (r.minApplied ? ' · 최소 견적가 적용' : '') + ')';
+    $('rMargin').textContent = WT.won(r.margin);
+    $('rSupply').textContent = WT.won(r.supply);
+    $('rVat').textContent = WT.won(r.vat);
+    $('rGross').textContent = WT.won(r.gross);
+    $('rTotal').textContent = WT.won(r.totalGross);
+    renderBars(r);
+    renderQuote(r);
+  }
+
+  function setText(id, v) { var el = $(id); if (el) el.textContent = v; }
+
+  function renderQuote(r) {
+    var name = $('qCompany').value.trim() || '업체명';
+    setText('qCompanyOut', name);
+    setText('qBizNoOut', $('qBizNo').value.trim() || '—');
+    setText('qCeoOut', $('qCeo').value.trim() || '—');
+    setText('qTelOut', $('qTel').value.trim() || '—');
+    setText('qEmailOut', $('qEmail').value.trim() || '—');
+    setText('qCustomerOut', $('qCustomer').value.trim() || '고객명');
+    setText('qItemOut', $('qItem').value.trim() || '3D프린팅 출력물');
+    setText('qProjectOut', '프로젝트: ' + ($('qProject').value.trim() || '—'));
+    var spec = $('qSpec').value.trim();
+    if (!spec) {
+      var matName = $('matPreset').selectedOptions && $('matPreset').selectedOptions.length ? $('matPreset').selectedOptions[0].textContent.split(' (')[0] : '재료';
+      spec = matName + ', ' + WT.num(WT.raw('weight'), 0) + 'g, ' + WT.num(WT.raw('hours'), 1) + '시간';
+    }
+    setText('qSpecOut', spec);
+    setText('qQtyOut', WT.num(r.qty, 0));
+    setText('qUnitOut', WT.won(r.supply));
+    setText('qTotalSupplyOut', WT.won(r.totalSupply));
+    setText('qTotalVatOut', WT.won(r.totalVat));
+    setText('qTotalGrossOut', WT.won(r.totalGross));
+    setText('qSumSupplyOut', WT.won(r.totalSupply));
+    setText('qSumVatOut', WT.won(r.totalVat));
+    setText('qSumGrossOut', WT.won(r.totalGross));
+
+    setText('qNoOut', $('qNo').value.trim() || '—');
+    var d = $('qDate').value || dateStr(new Date());
+    setText('qDateOut', d);
+    var vd = Math.max(1, WT.raw('qValidDays') || 14);
+    var base = new Date(d + 'T00:00:00');
+    if (isNaN(base.getTime())) base = new Date();
+    base.setDate(base.getDate() + vd);
+    setText('qValidOut', dateStr(base));
+    setText('qValidOut2', dateStr(base));
+    setText('qDeliveryOut', $('qDelivery').value.trim() || '—');
+    setText('qPayOut', $('qPay').value.trim() || '—');
+    setText('qNotesOut', $('qNotes').value.trim() || '—');
+  }
+
+  function onInput() { render(); }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    initDates();
+    // 저장된 업체·견적 정보 불러오기
+    var info = WT.loadJSON(STORE_KEY, null);
+    if (info) {
+      for (var i = 0; i < INFO_IDS.length; i++) {
+        var el = $(INFO_IDS[i]);
+        if (el && info[INFO_IDS[i]] != null && info[INFO_IDS[i]] !== '') el.value = info[INFO_IDS[i]];
+      }
+      if (!$('qDate').value) $('qDate').value = dateStr(new Date());
+      if (!$('qNo').value) $('qNo').value = 'Q-' + dateStr(new Date()).replace(/-/g, '') + '-001';
+    }
+
+    var inputs = document.querySelectorAll('input, select');
+    for (var k = 0; k < inputs.length; k++) {
+      inputs[k].addEventListener('input', onInput);
+      inputs[k].addEventListener('change', onInput);
+    }
+
+    $('matPreset').addEventListener('change', function () {
+      if (this.value !== 'custom') {
+        $('matPrice').value = this.value;
+        render();
+      }
+    });
+    $('matPrice').addEventListener('input', function () {
+      var matched = false;
+      var opts = $('matPreset').options;
+      for (var j = 0; j < opts.length; j++) {
+        if (opts[j].value === String(WT.raw('matPrice'))) { $('matPreset').value = opts[j].value; matched = true; break; }
+      }
+      if (!matched) $('matPreset').value = 'custom';
+    });
+
+    $('printBtn').addEventListener('click', function () { render(); window.print(); });
+    $('previewBtn').addEventListener('click', function () {
+      var area = document.getElementById('quoteArea');
+      if (area && area.scrollIntoView) area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('saveBtn').addEventListener('click', function () {
+      var data = {};
+      for (var i = 0; i < INFO_IDS.length; i++) data[INFO_IDS[i]] = $(INFO_IDS[i]).value;
+      WT.saveJSON(STORE_KEY, data);
+      $('saveBtn').textContent = '✅ 저장됨';
+      setTimeout(function () { $('saveBtn').textContent = '💾 업체·견적 정보 저장'; }, 1800);
+    });
+    $('resetBtn').addEventListener('click', function () {
+      for (var key in DEFAULTS) {
+        if (!Object.prototype.hasOwnProperty.call(DEFAULTS, key)) continue;
+        var el = $(key);
+        if (!el) continue;
+        if (el.type === 'checkbox') el.checked = !!DEFAULTS[key];
+        else el.value = DEFAULTS[key];
+      }
+      render();
+    });
+    render();
+  });
+})();
+</script>
+</body>
+</html>

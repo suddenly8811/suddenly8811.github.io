@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연말정산 카드 소득공제 황금비율 시뮬레이터 · 보금자리론 이자공제 체크 | 실무계산소</title>
+<meta name="description" content="2026년 귀속 연말정산 신용·체크카드 소득공제를 황금비율로 설계하세요. 총급여와 사용액을 넣으면 최저사용금액(25%)과 공제 한도까지 남은 금액, '연말까지 체크카드를 얼마 더 써야 최대 공제인지'를 계산하고 부부 합산 시나리오와 보금자리론(장기주택저당) 이자공제 한도까지 한 번에 점검합니다.">
+<meta name="keywords" content="연말정산 카드 소득공제 계산기, 황금비율, 체크카드 소득공제, 신용카드 25%, 전통시장 대중교통 40%, 보금자리론 이자공제, 장기주택저당차입금 한도, 부부 합산 카드">
+<link rel="canonical" href="https://suddenly8811.github.io/yearend-tax.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="실무계산소">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="연말정산 카드 소득공제 황금비율 시뮬레이터 · 보금자리론 이자공제 체크">
+<meta property="og:description" content="최저사용금액 25%, 공제율 15/30/40%, 한도·자녀 가산, 부부 합산 시나리오, 보금자리론 이자공제 한도까지 한 번에 계산.">
+<meta property="og:url" content="https://suddenly8811.github.io/yearend-tax.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="연말정산 카드·공제 황금비율 시뮬레이터 | 실무계산소">
+<meta name="twitter:description" content="앞으로 연말까지 체크카드를 얼마 더 써야 최대 공제인지, 보금자리론 이자공제는 얼마까지 되는지 확인하세요.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "연말정산 카드·공제 황금비율 시뮬레이터",
+  "url": "https://suddenly8811.github.io/yearend-tax.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "2026년 귀속 연말정산 신용·체크카드 소득공제를 계산하고, 최저사용금액(총급여 25%)과 한도까지 남은 금액, 앞으로 체크카드로 더 써야 할 금액, 부부 합산 시나리오, 보금자리론(장기주택저당차입금) 이자공제 한도와 종합한도를 점검하는 무료 웹 도구.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "신용카드 15%·체크카드 30%·전통시장/대중교통 40%·문화체육 30% 공제 계산",
+    "최저사용금액 25% 문턱과 한도(300/250만원, 자녀 가산) 실시간 확인",
+    "체크카드·대중교통·신용카드 추가 결제 시 최대 공제 도달 필요액 계산",
+    "부부 각자 사용 vs 합산 vs 최적 명의 배분 비교",
+    "보금자리론·장기주택저당차입금 이자공제 한도(600~2,000만원) 및 종합한도 체크"
+  ],
+  "publisher": { "@type": "Organization", "name": "실무계산소", "url": "https://suddenly8811.github.io/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "카드 소득공제 '황금비율'은 어떻게 만드나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "소득공제는 연간 신용카드 등 사용액이 총급여의 25%(최저사용금액)를 넘는 부분부터 계산되고, 최저사용금액은 공제율이 가장 낮은 신용카드(15%) 사용분부터 먼저 차감됩니다. 그래서 총급여의 25%까지는 신용카드로 채우고, 그 이후 소비는 공제율이 높은 체크카드·현금영수증(30%), 대중교통·전통시장(40%)으로 쓰는 것이 공제액을 가장 크게 만듭니다." } },
+    { "@type": "Question", "name": "2026년 귀속 신용카드 소득공제 한도는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "총급여 7천만원 이하는 기본 300만원, 7천만원 초과는 250만원입니다. 자녀 등 부양가족이 있으면 2026년 귀속부터 총급여 7천만원 이하 기준 1명 350만원·2명 이상 400만원, 7천만원 초과 기준 1명 275만원·2명 이상 300만원으로 늘어납니다. 추가 한도는 전통시장·대중교통(7천만원 이하자는 문화체육 포함) 합산으로 7천만원 이하 300만원, 초과 200만원입니다." } },
+    { "@type": "Question", "name": "부부 카드 사용액은 합산해서 공제받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "기본공제 대상 배우자(연간 소득금액 100만원 이하, 근로소득만 있으면 총급여 500만원 이하)의 카드 사용액은 본인 사용액에 합산할 수 있습니다. 부부가 각각 근로소득이 있어 기본공제 대상이 아니면 각자 본인 사용액으로 25% 문턱과 한도를 적용받으므로, 공동생활비 카드를 누구 명의로 쓸지 배분이 절세에 영향을 줍니다." } },
+    { "@type": "Question", "name": "보금자리론 이자상환액 소득공제 한도는 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "무주택 또는 1주택 세대의 세대주(요건을 갖춘 세대원)가 취득 당시 기준시가 6억원 이하(2024년 이후 취득) 주택을 위해 빌린 장기주택저당차입금을 기준으로, 상환기간 15년 이상이면서 고정금리·비거치식 분할상환이면 2,000만원, 둘 중 하나면 1,800만원, 기타 800만원, 상환기간 10년 이상 15년 미만이면서 고정금리 또는 비거치식이면 600만원까지 연간 이자상환액을 소득공제합니다. 주택마련저축·주택임차차입금 공제와 합산해 적용합니다." } },
+    { "@type": "Question", "name": "소득공제 종합한도 2,500만원이란 무엇인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "신용카드 소득공제, 주택자금공제(보금자리론 이자 포함), 주택마련저축, 노란우산 소득공제 등 일부 소득공제 항목의 합계가 연 2,500만원을 넘으면 초과액을 과세표준에 다시 더하는 제도입니다(조세특례제한법 제132조의2). 카드 공제와 주택 이자공제를 함께 받는 경우 종합한도를 확인해야 합니다." } }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "실무계산소", "item": "https://suddenly8811.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "연말정산 카드·공제 황금비율 시뮬레이터", "item": "https://suddenly8811.github.io/yearend-tax.html" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header no-print">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">🧮</span>실무계산소</a>
+    <nav class="site-nav" aria-label="주요 도구">
+      <a href="3dprint-cost.html">3D프린팅 견적</a>
+      <a href="seller-margin.html">셀러 마진·ROAS</a>
+      <a href="yearend-tax.html">연말정산 카드</a>
+      <a href="freelance-tax.html">프리랜서 세금</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <button id="themeToggle" class="theme-btn" type="button" aria-label="다크 모드로 전환">🌙</button>
+  </div>
+</header>
+
+<main>
+<div class="container">
+  <p class="breadcrumb no-print"><a href="index.html">홈</a><span>›</span>연말정산 카드·공제 황금비율 시뮬레이터</p>
+
+  <section class="hero no-print">
+    <span class="eyebrow">2026년 귀속 연말정산 실전</span>
+    <h1>연말정산 카드·공제<br>황금비율 시뮬레이터</h1>
+    <p class="lead">총급여와 지금까지 쓴 카드 금액만 넣으면 <strong>최저사용금액(총급여 25%) 문턱</strong>과 <strong>기본·추가 공제 한도</strong>까지 얼마나 남았는지, <strong>“연말까지 체크카드를 얼마 더 써야 최대 공제인지”</strong>를 바로 계산합니다. <strong>부부 합산·명의 배분 시나리오</strong>와 <strong>보금자리론(장기주택저당) 이자공제 한도·종합한도</strong>까지 한 화면에서 점검하세요.</p>
+  </section>
+
+  <section class="section no-print">
+    <div class="calc-layout">
+      <!-- 입력 -->
+      <div class="calc-panel">
+        <fieldset>
+          <legend>1. 내 소득·카드 사용 내역 (2026년 1~12월)</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="gross">내 총급여 (연간)</label>
+              <div class="input-wrap">
+                <input id="gross" class="has-unit" type="number" min="0" step="1000000" value="50000000" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">비과세 제외, 근로소득 연간 총액</span>
+            </div>
+            <div class="field">
+              <label for="children">자녀 등 기본공제 대상 수 (20세 이하 등)</label>
+              <div class="input-wrap">
+                <select id="children">
+                  <option value="0">0명</option>
+                  <option value="1">1명 (기본한도 +50만원)</option>
+                  <option value="2">2명 이상 (기본한도 +100만원)</option>
+                </select>
+              </div>
+              <span class="hint">2026년 귀속 신설 한도 가산</span>
+            </div>
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="c">신용카드 사용액</label>
+              <div class="input-wrap">
+                <input id="c" class="has-unit" type="number" min="0" step="100000" value="15000000" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="d">체크·현금영수증</label>
+              <div class="input-wrap">
+                <input id="d" class="has-unit" type="number" min="0" step="100000" value="4000000" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="e">문화체육 (도서·공연·헬스장)</label>
+              <div class="input-wrap">
+                <input id="e" class="has-unit" type="number" min="0" step="100000" value="600000" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">총급여 7천만원 이하만 30%</span>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="m">전통시장 사용액</label>
+              <div class="input-wrap">
+                <input id="m" class="has-unit" type="number" min="0" step="100000" value="1000000" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">신용·체크·현금영수증 모두 40%</span>
+            </div>
+            <div class="field">
+              <label for="t">대중교통 사용액</label>
+              <div class="input-wrap">
+                <input id="t" class="has-unit" type="number" min="0" step="100000" value="800000" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">버스·지하철·철도 (택시·항공 제외)</span>
+            </div>
+          </div>
+          <p class="note">※ 전통시장·대중교통·문화체육 사용액은 신용/체크 사용액과 <strong>겹치지 않게</strong> 따로 적어 주세요. 국외 사용액, 세금·공과금, 보험료, 아파트관리비, 통신요금, 등록금, 상품권 구입 등은 공제 대상에서 빠집니다.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. 배우자 정보 (부부 합산·명의 배분 시뮬레이션)</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="g2">배우자 총급여 (연간)</label>
+              <div class="input-wrap">
+                <input id="g2" class="has-unit" type="number" min="0" step="1000000" value="0" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">전업주부·학생 등 무소득이면 0원</span>
+            </div>
+            <div class="field">
+              <label for="c2">배우자 신용카드</label>
+              <div class="input-wrap">
+                <input id="c2" class="has-unit" type="number" min="0" step="100000" value="0" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="d2">배우자 체크·현금영수증</label>
+              <div class="input-wrap">
+                <input id="d2" class="has-unit" type="number" min="0" step="100000" value="0" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="e2">배우자 문화체육</label>
+              <div class="input-wrap">
+                <input id="e2" class="has-unit" type="number" min="0" step="100000" value="0" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="m2">배우자 전통시장</label>
+              <div class="input-wrap">
+                <input id="m2" class="has-unit" type="number" min="0" step="100000" value="0" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="t2">배우자 대중교통</label>
+            <div class="input-wrap">
+              <input id="t2" class="has-unit" type="number" min="0" step="100000" value="0" inputmode="numeric">
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <p class="note">※ 배우자 총급여가 500만원 이하(근로소득만 있는 경우)면 기본공제 대상 배우자로 보고 사용액 합산이 가능합니다. 500만원을 넘으면 각자 25% 문턱·한도를 따로 적용합니다.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. 보금자리론·장기주택저당 이자소득공제 체크</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="houses">과세기간 종료일 현재 주택 수 (세대 합산)</label>
+              <div class="input-wrap">
+                <select id="houses">
+                  <option value="0">0채 (무주택)</option>
+                  <option value="1" selected>1채</option>
+                  <option value="2">2채 이상</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="householder">세대주 여부</label>
+              <div class="input-wrap">
+                <select id="householder">
+                  <option value="yes" selected>세대주 (또는 요건을 갖춘 세대원)</option>
+                  <option value="no">세대원 (세대주가 공제를 받지 않는 경우만 가능)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="field-row-3">
+            <div class="field">
+              <label for="acqYear">취득·차입 시기</label>
+              <div class="input-wrap">
+                <select id="acqYear">
+                  <option value="6" selected>2024.1.1. 이후 (기준시가 6억 이하)</option>
+                  <option value="5">2019~2023년 (5억 이하)</option>
+                  <option value="4">2014~2018년 (4억 이하)</option>
+                  <option value="3">2013년 이전 (3억 이하·국민주택규모)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="priceEok">취득 당시 주택 기준시가</label>
+              <div class="input-wrap">
+                <input id="priceEok" class="has-unit" type="number" min="0" step="0.1" value="5.5" inputmode="decimal">
+                <span class="unit">억원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="term">대출 상환기간</label>
+              <div class="input-wrap">
+                <select id="term">
+                  <option value="15plus" selected>15년 이상 (예: 보금자리론 30년)</option>
+                  <option value="10to15">10년 이상 ~ 15년 미만</option>
+                  <option value="under10">10년 미만</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="interest">연간 이자상환액</label>
+              <div class="input-wrap">
+                <input id="interest" class="has-unit" type="number" min="0" step="100000" value="6000000" inputmode="numeric">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">대출계좌별 이자상환증명서 합산 금액</span>
+            </div>
+            <div class="field">
+              <span class="label">대출 조건</span>
+              <label class="check" style="margin-bottom:6px"><input id="fixedRate" type="checkbox" checked> 고정금리 방식 (대출의 70% 이상 고정)</label>
+              <label class="check"><input id="nonDeferred" type="checkbox" checked> 비거치식 분할상환 (거치기간 1년 이내)</label>
+            </div>
+          </div>
+          <p class="note">※ 보금자리론은 보통 고정금리·비거치식 분할상환이라 상환기간 15년 이상이면 한도 <strong>2,000만원</strong>입니다. 실제 적용 조건은 대출약정서로 확인하세요.</p>
+        </fieldset>
+
+        <div class="btn-row">
+          <button class="btn btn-ghost" type="button" id="resetBtn">↺ 기본값으로 초기화</button>
+        </div>
+      </div>
+
+      <!-- 결과 -->
+      <div class="result-panel">
+        <div class="big-result">
+          <div class="label">내 카드 소득공제 예상액 (2026년 귀속)</div>
+          <div class="value" id="bigValue">—</div>
+          <div class="sub" id="bigSub">—</div>
+        </div>
+
+        <div class="kv"><span class="k">최저사용금액 (총급여 25%)</span><span class="v" id="rMinUse">—</span></div>
+        <div class="kv"><span class="k">사용액 합계</span><span class="v" id="rTotal">—</span></div>
+        <div class="kv"><span class="k">문턱 초과 사용액</span><span class="v" id="rOver">—</span></div>
+        <div class="kv"><span class="k">한도 전 공제액</span><span class="v" id="rGrossDed">—</span></div>
+        <div class="kv"><span class="k">기본 한도 <span class="tiny muted" id="rBaseLimitTag"></span></span><span class="v" id="rBaseDed">—</span></div>
+        <div class="kv"><span class="k">추가 한도 <span class="tiny muted" id="rAddLimitTag"></span></span><span class="v" id="rAddDed">—</span></div>
+        <div class="kv total"><span class="k">최종 소득공제액</span><span class="v" id="rDed">—</span></div>
+        <div class="kv"><span class="k">예상 절세액 <span class="tiny muted" id="rRateTag"></span></span><span class="v pos" id="rSave">—</span></div>
+
+        <h3 style="margin-top:16px">문턱·한도 진행률</h3>
+        <div class="bar-list" id="progList"></div>
+
+        <h3 style="margin-top:14px">💡 연말까지 더 쓴다면? (최대 공제 도달)</h3>
+        <div id="goldenBox"></div>
+
+        <h3 style="margin-top:16px">👫 부부 합산·명의 배분</h3>
+        <div id="coupleBox"></div>
+
+        <h3 style="margin-top:16px">🏠 보금자리론 이자공제 체크</h3>
+        <div id="houseBox"></div>
+
+        <h3 style="margin-top:16px">🧮 소득공제 종합한도(2,500만원) 체크</h3>
+        <div id="capBox"></div>
+
+        <p class="note">※ 2026년 귀속(2027년 1~2월 정산) 기준의 조세특례제한법·소득세법 공개 규정을 바탕으로 한 참고용 추정치입니다. 실제 공제액은 회사·홈택스 간소화 자료에 따라 달라질 수 있으며, 세무 자문이 아닙니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section no-print">
+    <div class="prose">
+      <h2>2026년 귀속 카드 소득공제 핵심 규칙</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>구분</th><th>공제율</th><th>한도</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>신용카드</td><td class="num">15%</td><td rowspan="3">기본 한도<br>총급여 7천만원 이하 300만원<br>7천만원 초과 250만원<br><span class="tiny">(자녀 등 1명 350/275만원, 2명 이상 400/300만원)</span></td><td>최저사용금액(총급여 25%) 초과분부터</td></tr>
+            <tr><td>체크카드·선불카드·현금영수증</td><td class="num">30%</td><td>공제율이 높아 절세 유리</td></tr>
+            <tr><td>문화체육(도서·공연·영화·박물관·미술관·수영장·헬스장)</td><td class="num">30%</td><td>총급여 7천만원 이하만</td></tr>
+            <tr><td>전통시장</td><td class="num">40%</td><td rowspan="2">추가 한도<br>7천만원 이하 300만원<br>7천만원 초과 200만원<br><span class="tiny">(전통시장·대중교통·문화체육 합산, 문화체육은 7천만원 이하만)</span></td><td>신용·체크·현금영수증 모두 40%</td></tr>
+            <tr><td>대중교통(버스·지하철·철도)</td><td class="num">40%</td><td>택시·항공 제외</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">※ 최저사용금액(총급여 25%)은 공제율이 가장 낮은 신용카드 사용분부터 차감됩니다. 아래 ‘황금비율’이 이 구조에서 나옵니다.</p>
+
+      <h2>카드 소득공제 ‘황금비율’ 만들기</h2>
+      <ol>
+        <li><strong>1단계 — 총급여 25% 문턱은 신용카드로 채우기.</strong> 문턱 이하 사용액은 공제가 0이고, 문턱은 신용카드 사용분(15%)부터 먼저 차감되므로 신용카드로 문턱을 채우면 차감 손실이 가장 적습니다.</li>
+        <li><strong>2단계 — 문턱 이후 소비는 체크카드·현금영수증으로.</strong> 같은 금액을 써도 30%가 공제됩니다.</li>
+        <li><strong>3단계 — 전통시장·대중교통(40%)과 문화체육(30%)은 추가 한도로</strong> 활용합니다. 추가 한도는 7천만원 이하면 300만원, 초과면 200만원입니다.</li>
+        <li><strong>4단계 — 배우자 명의를 점검.</strong> 소득이 낮은 배우자(또는 기본공제 대상 배우자) 명의로 카드를 쓰면 25% 문턱을 두 번 나눠 채울 수 있어 유리할 수 있습니다.</li>
+      </ol>
+      <div class="callout">
+        <strong>예시:</strong> 총급여 5,000만원이면 최저사용금액은 1,250만원입니다. 신용카드 1,250만원을 채운 뒤 체크카드로 1,000만원을 더 쓰면 공제는 300만원(기본 한도)이고, 여기에 전통시장·대중교통·문화체육 공제를 더하면 최대 600만원까지 받을 수 있습니다(한도는 ‘공제액’ 기준이지 사용액 기준이 아닙니다).
+      </div>
+
+      <h2>보금자리론·장기주택저당 이자공제 한도표</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>상환기간</th><th>대출 조건</th><th class="num">연 공제한도</th></tr></thead>
+          <tbody>
+            <tr class="highlight"><td rowspan="3">15년 이상</td><td>고정금리 + 비거치식 분할상환 (보금자리론 일반)</td><td class="num">2,000만원</td></tr>
+            <tr><td>고정금리 또는 비거치식 분할상환</td><td class="num">1,800만원</td></tr>
+            <tr><td>기타</td><td class="num">800만원</td></tr>
+            <tr><td>10년 이상 15년 미만</td><td>고정금리 또는 비거치식 분할상환</td><td class="num">600만원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>대상 주택:</strong> 취득 당시 기준시가 6억원 이하(2024.1.1. 이후 취득분, 이전은 5억·4억·3억원). 과세기간 종료일 현재 세대 기준 1주택 이하.</li>
+        <li><strong>대상자:</strong> 근로소득이 있는 세대주(세대주가 공제를 받지 않으면 요건을 갖춘 세대원). 세대원은 주택에 실제 거주해야 합니다.</li>
+        <li><strong>합산 한도:</strong> 장기주택저당 이자 + 주택임차차입금 원리금 + 주택마련저축(청약저축 등) 공제를 합쳐 위 한도 적용.</li>
+        <li><strong>종합한도:</strong> 카드 소득공제·주택자금공제 등이 합계 2,500만원을 넘으면 초과분이 과세표준에 더해집니다.</li>
+      </ul>
+
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <details class="faq"><summary>카드 소득공제 ‘황금비율’은 어떻게 만드나요?</summary><div class="faq-body">소득공제는 연간 신용카드 등 사용액이 총급여의 25%(최저사용금액)를 넘는 부분부터 계산되고, 최저사용금액은 공제율이 가장 낮은 신용카드(15%) 사용분부터 먼저 차감됩니다. 그래서 총급여의 25%까지는 신용카드로 채우고, 그 이후 소비는 공제율이 높은 체크카드·현금영수증(30%), 대중교통·전통시장(40%)으로 쓰는 것이 공제액을 가장 크게 만듭니다.</div></details>
+      <details class="faq"><summary>2026년 귀속 신용카드 소득공제 한도는 얼마인가요?</summary><div class="faq-body">총급여 7천만원 이하는 기본 300만원, 7천만원 초과는 250만원입니다. 자녀 등 부양가족이 있으면 2026년 귀속부터 총급여 7천만원 이하 기준 1명 350만원·2명 이상 400만원, 7천만원 초과 기준 1명 275만원·2명 이상 300만원으로 늘어납니다. 추가 한도는 전통시장·대중교통(7천만원 이하자는 문화체육 포함) 합산으로 7천만원 이하 300만원, 초과 200만원입니다.</div></details>
+      <details class="faq"><summary>부부 카드 사용액은 합산해서 공제받을 수 있나요?</summary><div class="faq-body">기본공제 대상 배우자(연간 소득금액 100만원 이하, 근로소득만 있으면 총급여 500만원 이하)의 카드 사용액은 본인 사용액에 합산할 수 있습니다. 부부가 각각 근로소득이 있어 기본공제 대상이 아니면 각자 본인 사용액으로 25% 문턱과 한도를 적용받으므로, 공동생활비 카드를 누구 명의로 쓸지 배분이 절세에 영향을 줍니다.</div></details>
+      <details class="faq"><summary>보금자리론 이자상환액 소득공제 한도는 얼마인가요?</summary><div class="faq-body">무주택 또는 1주택 세대의 세대주(요건을 갖춘 세대원)가 취득 당시 기준시가 6억원 이하(2024년 이후 취득) 주택을 위해 빌린 장기주택저당차입금을 기준으로, 상환기간 15년 이상이면서 고정금리·비거치식 분할상환이면 2,000만원, 둘 중 하나면 1,800만원, 기타 800만원, 상환기간 10년 이상 15년 미만이면서 고정금리 또는 비거치식이면 600만원까지 연간 이자상환액을 소득공제합니다. 주택마련저축·주택임차차입금 공제와 합산해 적용합니다.</div></details>
+      <details class="faq"><summary>소득공제 종합한도 2,500만원이란 무엇인가요?</summary><div class="faq-body">신용카드 소득공제, 주택자금공제(보금자리론 이자 포함), 주택마련저축, 노란우산 소득공제 등 일부 소득공제 항목의 합계가 연 2,500만원을 넘으면 초과액을 과세표준에 다시 더하는 제도입니다(조세특례제한법 제132조의2). 카드 공제와 주택 이자공제를 함께 받는 경우 종합한도를 확인해야 합니다.</div></details>
+    </div>
+    <p class="note">※ 이 도구는 참고용 추정 도구이며 세무·법률 자문이 아닙니다. 최신 세법 개정·개인별 공제 요건은 홈택스 간소화 자료와 세무 전문가로 확인하세요.</p>
+  </section>
+</div>
+</main>
+
+<footer class="site-footer no-print">
+  <div class="container footer-inner">
+    <div>© <span data-year></span> 실무계산소 · 프리랜서·셀러·제조 실무자를 위한 무료 계산기. 계산 결과는 참고용 추정치입니다.</div>
+    <div class="footer-links"><a href="index.html">홈</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a></div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = WT.$;
+  var DEFAULTS = {
+    gross: 50000000, children: '0', c: 15000000, d: 4000000, e: 600000, m: 1000000, t: 800000,
+    g2: 0, c2: 0, d2: 0, e2: 0, m2: 0, t2: 0,
+    houses: '1', householder: 'yes', acqYear: '6', priceEok: 5.5, term: '15plus',
+    interest: 6000000, fixedRate: true, nonDeferred: true
+  };
+
+  /* ── 핵심 계산 함수 ───────────────────────── */
+  function marginal(gross) {
+    var g = Math.max(0, gross);
+    var d;
+    if (g <= 5000000) d = g * 0.7;
+    else if (g <= 15000000) d = 3500000 + (g - 5000000) * 0.4;
+    else if (g <= 45000000) d = 7500000 + (g - 15000000) * 0.15;
+    else if (g <= 100000000) d = 12000000 + (g - 45000000) * 0.05;
+    else d = 14750000 + (g - 100000000) * 0.02;
+    if (d > 20000000) d = 20000000;
+    var taxable = Math.max(0, g - d - 1500000);
+    var rate = 0.06;
+    if (taxable > 1000000000) rate = 0.45;
+    else if (taxable > 500000000) rate = 0.42;
+    else if (taxable > 300000000) rate = 0.40;
+    else if (taxable > 150000000) rate = 0.38;
+    else if (taxable > 88000000) rate = 0.35;
+    else if (taxable > 50000000) rate = 0.24;
+    else if (taxable > 14000000) rate = 0.15;
+    return { taxable: taxable, incomeRate: rate, totalRate: rate * 1.1 };
+  }
+
+  function limits(gross, children) {
+    var g = Math.max(0, gross);
+    var ch = Math.max(0, Math.floor(children || 0));
+    var low = g <= 70000000;
+    var base = low ? (ch >= 2 ? 4000000 : ch === 1 ? 3500000 : 3000000) : (ch >= 2 ? 3000000 : ch === 1 ? 2750000 : 2500000);
+    var add = low ? 3000000 : 2000000;
+    return { low: low, base: base, add: add };
+  }
+
+  function cardDeduction(o) {
+    var g = Math.max(0, o.gross || 0);
+    var L = limits(g, o.children || 0);
+    var c = Math.max(0, o.c || 0), d = Math.max(0, o.d || 0), e = Math.max(0, o.e || 0), m = Math.max(0, o.m || 0), t = Math.max(0, o.t || 0);
+    var minUse = g * 0.25;
+    var total = c + d + e + m + t;
+    var res = { gross: g, minUse: minUse, total: total, over: Math.max(0, total - minUse), baseLimit: L.base, addLimit: L.add, low: L.low, grossDed: 0, baseDed: 0, addDed: 0, totalDed: 0, addPotential: 0, c: c, d: d, e: e, m: m, t: t, children: Math.max(0, Math.floor(o.children || 0)) };
+    if (g <= 0 || total <= minUse) return res;
+
+    var cUse = L.low ? c : c + e;   // 7천만원 초과 시 문화체육은 신용 15%로 합산
+    var eUse = L.low ? e : 0;
+    var dUse = d;
+    var mUse = m, tUse = t;
+
+    // ⑥ 최저사용금액 차감 (낮은 공제율부터)
+    var remain = minUse, subtract = 0;
+    var takeC = Math.min(cUse, remain); subtract += takeC * 0.15; remain -= takeC;
+    if (remain > 0) { var take30 = Math.min(dUse + eUse, remain); subtract += take30 * 0.30; remain -= take30; }
+    if (remain > 0) { var take40 = Math.min(mUse + tUse, remain); subtract += take40 * 0.40; remain -= take40; }
+
+    var grossDed = cUse * 0.15 + dUse * 0.30 + eUse * 0.30 + mUse * 0.40 + tUse * 0.40 - subtract;
+    if (grossDed < 0) grossDed = 0;
+    var baseDed = Math.min(grossDed, L.base);
+    var excess = Math.max(0, grossDed - L.base);
+    var addPotential = mUse * 0.40 + tUse * 0.40 + eUse * 0.30;
+    var addDed = Math.min(excess, addPotential, L.add);
+    res.grossDed = grossDed;
+    res.baseDed = baseDed;
+    res.addDed = addDed;
+    res.totalDed = baseDed + addDed;
+    res.addPotential = addPotential;
+    res.takeC = takeC || 0; res.take30 = (eUse + dUse) ? undefined : undefined;
+    return res;
+  }
+
+  /* 특정 결제수단에 x원을 더 쓸 때의 공제액 */
+  function withExtra(base, cat, x) {
+    return cardDeduction({ gross: base.gross, children: base.children, c: base.c + (cat === 'c' ? x : 0), d: base.d + (cat === 'd' ? x : 0), e: base.e + (cat === 'e' ? x : 0), m: base.m + (cat === 'm' ? x : 0), t: base.t + (cat === 't' ? x : 0) });
+  }
+  /* 최대 공제(포화) 상태에서 필요한 추가 결제액 */
+  function requiredExtra(base, cat) {
+    var sat = withExtra(base, cat, 2e9).totalDed;
+    var cur = base.totalDed;
+    if (sat <= cur + 0.5) return { maxDed: sat, need: 0, gain: 0 };
+    var lo = 0, hi = 2000000000;
+    for (var i = 0; i < 70; i++) {
+      var mid = (lo + hi) / 2;
+      if (withExtra(base, cat, mid).totalDed >= sat - 0.5) hi = mid; else lo = mid;
+    }
+    return { maxDed: sat, need: hi, gain: sat - cur };
+  }
+
+  /* ── 보금자리론·장기주택저당 이자공제 ── */
+  function housingStatus(inp) {
+    var houses = Number(inp.houses);
+    var householder = inp.householder === 'yes';
+    var acqLimit = Number(inp.acqYear) * 1e8;
+    var price = (inp.priceEok || 0) * 1e8;
+    var term = inp.term;
+    var fixed = !!inp.fixedRate;
+    var nonDef = !!inp.nonDeferred;
+    var interest = Math.max(0, inp.interest || 0);
+    var limit;
+    if (term === '15plus') limit = (fixed && nonDef) ? 20000000 : ((fixed || nonDef) ? 18000000 : 8000000);
+    else if (term === '10to15') limit = (fixed || nonDef) ? 6000000 : 0;
+    else limit = 0;
+    var checks = [];
+    checks.push({ ok: houses <= 1, text: houses <= 1 ? '주택 수 1채 이하 (세대 합산)' : '주택 2채 이상 → 공제 대상 아님' });
+    checks.push({ ok: price > 0 && price <= acqLimit, text: price <= acqLimit ? '취득 당시 기준시가 ' + (acqLimit / 1e8) + '억원 이하' : '기준시가 ' + (acqLimit / 1e8) + '억원 초과 → 공제 대상 아님' });
+    checks.push({ ok: limit > 0, text: limit > 0 ? '상환기간·상환방식 요건 충족 (한도 ' + WT.won(limit) + ')' : '상환기간 10년 미만 또는 10~15년 미만·고정/비거치 아님 → 공제 대상 아님' });
+    if (!householder) checks.push({ ok: true, text: '세대원: 세대주가 이 공제(임차차입금·청약저축 포함)를 받지 않고 실제 거주하는 경우에만 가능' });
+    var eligible = houses <= 1 && price > 0 && price <= acqLimit && limit > 0;
+    var deduction = eligible ? Math.min(interest, limit) : 0;
+    return { eligible: eligible, limit: limit, deduction: deduction, interest: interest, checks: checks, acqLimit: acqLimit, price: price };
+  }
+
+  /* ── 화면 렌더 ── */
+  function readInputs() {
+    var children = Number($('children').value || 0);
+    var p1 = { gross: WT.raw('gross'), children: children, c: WT.raw('c'), d: WT.raw('d'), e: WT.raw('e'), m: WT.raw('m'), t: WT.raw('t') };
+    var p2 = { gross: WT.raw('g2'), children: 0, c: WT.raw('c2'), d: WT.raw('d2'), e: WT.raw('e2'), m: WT.raw('m2'), t: WT.raw('t2') };
+    var house = {
+      houses: $('houses').value, householder: $('householder').value, acqYear: $('acqYear').value,
+      priceEok: WT.raw('priceEok'), term: $('term').value, fixedRate: $('fixedRate').checked,
+      nonDeferred: $('nonDeferred').checked, interest: WT.raw('interest')
+    };
+    return { p1: p1, p2: p2, house: house };
+  }
+
+  /* 부부 시나리오 */
+  function coupleCalc(p1, p2) {
+    var d1 = cardDeduction(p1);
+    var d2 = cardDeduction(p2);
+    var curTotal = d1.totalDed + d2.totalDed;
+    var curSave = d1.totalDed * marginal(p1.gross).totalRate + d2.totalDed * marginal(p2.gross).totalRate;
+    var out = { d1: d1, d2: d2, curTotal: curTotal, curSave: curSave, scenarios: [], best: null };
+
+    var spouseEligible = p2.gross <= 5000000; // 기본공제 대상 배우자(근로소득만 있는 경우 총급여 500만 이하)
+    var hasSpouseSpend = (p2.c + p2.d + p2.e + p2.m + p2.t) > 0;
+
+    // 시나리오 A: 각자 신고(기본)
+    out.scenarios.push({ key: 'A', name: '각자 신고 (현재 사용 내역 그대로)', ded: curTotal, save: curSave, desc: '본인과 배우자가 각자 25% 문턱·한도를 따로 적용' });
+
+    // 시나리오 B: 배우자 사용액 본인 합산 (기본공제 대상 배우자인 경우)
+    if (spouseEligible && hasSpouseSpend) {
+      var comb = cardDeduction({
+        gross: p1.gross, children: p1.children,
+        c: p1.c + p2.c, d: p1.d + p2.d, e: p1.e + p2.e, m: p1.m + p2.m, t: p1.t + p2.t
+      });
+      out.scenarios.push({ key: 'B', name: '배우자 사용액 내 카드에 합산', ded: comb.totalDed, save: comb.totalDed * marginal(p1.gross).totalRate, desc: '배우자가 기본공제 대상(총급여 500만원 이하)이라 카드 사용액 합산 가능' });
+    }
+
+    // 시나리오 C: 공동생활비 명의 최적 배분 (둘 다 소득이 있는 경우 중심)
+    if (hasSpouseSpend) {
+      // 자녀 공제 귀속은 유리한 쪽으로
+      var betterCh = p1.children;
+      if (p1.children > 0) {
+        var t1 = cardDeduction(p1).totalDed + cardDeduction(p2).totalDed;
+        var p1c = Object.assign({}, p1, { children: 0 }), p2c = Object.assign({}, p2, { children: p1.children });
+        var t2 = cardDeduction(p1c).totalDed + cardDeduction(p2c).totalDed;
+        if (t2 > t1) betterCh = 'spouse';
+      }
+      var baseAssign = betterCh === 'spouse'
+        ? { ch1: 0, ch2: p1.children }
+        : { ch1: p1.children, ch2: 0 };
+
+      var a1 = { c: p1.c, d: p1.d, e: p1.e, m: p1.m, t: p1.t };
+      var pool = { c: p1.c + p2.c, d: p1.d + p2.d, e: p1.e + p2.e, m: p1.m + p2.m, t: p1.t + p2.t };
+      function evalAlloc(al) {
+        var x1 = cardDeduction({ gross: p1.gross, children: baseAssign.ch1, c: al.c, d: al.d, e: al.e, m: al.m, t: al.t });
+        var x2 = cardDeduction({ gross: p2.gross, children: baseAssign.ch2, c: pool.c - al.c, d: pool.d - al.d, e: pool.e - al.e, m: pool.m - al.m, t: pool.t - al.t });
+        return x1.totalDed + x2.totalDed;
+      }
+      var cats = ['c', 'd', 'e', 'm', 't'];
+      var curVal = evalAlloc(a1);
+      var bestAl = { c: a1.c, d: a1.d, e: a1.e, m: a1.m, t: a1.t };
+      var bestVal = curVal;
+      for (var pass = 0; pass < 3; pass++) {
+        for (var ci = 0; ci < cats.length; ci++) {
+          var cat = cats[ci];
+          if (pool[cat] <= 0) continue;
+          var bestX = bestAl[cat];
+          var lo = 0, hi = pool[cat];
+          for (var step = 0; step <= 160; step++) {
+            var x = lo + (hi - lo) * step / 160;
+            var trial = { c: bestAl.c, d: bestAl.d, e: bestAl.e, m: bestAl.m, t: bestAl.t };
+            trial[cat] = x;
+            var val = evalAlloc(trial);
+            if (val > bestVal + 0.5) { bestVal = val; bestX = x; }
+          }
+          bestAl[cat] = bestX;
+        }
+      }
+      // 각자 현재 배분(자녀 귀속만 최적화한 값) 대비
+      var saveBest = cardDeduction({ gross: p1.gross, children: baseAssign.ch1, c: bestAl.c, d: bestAl.d, e: bestAl.e, m: bestAl.m, t: bestAl.t }).totalDed * marginal(p1.gross).totalRate
+        + cardDeduction({ gross: p2.gross, children: baseAssign.ch2, c: pool.c - bestAl.c, d: pool.d - bestAl.d, e: pool.e - bestAl.e, m: pool.m - bestAl.m, t: pool.t - bestAl.t }).totalDed * marginal(p2.gross).totalRate;
+      out.optimal = { ded: bestVal, save: saveBest, alloc1: bestAl, pool: pool, childrenTo: baseAssign.ch1 > 0 ? '본인' : (baseAssign.ch2 > 0 ? '배우자' : null), childAssignment: baseAssign };
+      out.scenarios.push({ key: 'C', name: '명의 최적 배분 (카테고리별 재배분)', ded: bestVal, save: saveBest, desc: '공동생활비 카드를 누구 명의로 쓸지 카테고리별로 최적 배분했을 때' });
+    }
+
+    // 최고 시나리오 선택
+    var best = out.scenarios[0];
+    for (var i = 1; i < out.scenarios.length; i++) if (out.scenarios[i].ded > best.ded + 0.5) best = out.scenarios[i];
+    out.best = best;
+    out.spouseEligible = spouseEligible;
+    return out;
+  }
+
+  function render() {
+    var inp = readInputs();
+    var p1 = inp.p1;
+    var d = cardDeduction(p1);
+    var mr = marginal(p1.gross);
+    var save = d.totalDed * mr.totalRate;
+
+    $('bigValue').textContent = WT.won(d.totalDed);
+    $('bigSub').textContent = d.total <= d.minUse && d.gross > 0
+      ? '아직 최저사용금액 문턱 미달 — ' + WT.won(d.minUse - d.total) + ' 더 써야 공제가 시작됩니다'
+      : '예상 절세액 ' + WT.won(save) + ' (한계세율 ' + WT.pct(mr.totalRate * 100, 1) + ' 적용)';
+
+    $('rMinUse').textContent = WT.won(d.minUse);
+    $('rTotal').textContent = WT.won(d.total);
+    $('rOver').textContent = d.total > d.minUse ? WT.won(d.total - d.minUse) : '0원 (문턱 미달 ' + WT.won(Math.max(0, d.minUse - d.total)) + ')';
+    $('rGrossDed').textContent = WT.won(d.grossDed);
+    $('rBaseLimitTag').textContent = '(한도 ' + WT.won(d.baseLimit) + ')';
+    $('rBaseDed').textContent = WT.won(d.baseDed);
+    $('rAddLimitTag').textContent = '(한도 ' + WT.won(d.addLimit) + ')';
+    $('rAddDed').textContent = WT.won(d.addDed);
+    $('rDed').textContent = WT.won(d.totalDed);
+    $('rRateTag').textContent = '(한계세율 ' + WT.pct(mr.totalRate * 100, 1) + ')';
+    $('rSave').textContent = WT.won(save);
+
+    // 진행률
+    var maxDedPossible = d.totalDed; // 현재
+    function pctbar(label, cur, goal, curText) {
+      var p = goal > 0 ? Math.min(100, cur / goal * 100) : (cur > 0 ? 100 : 0);
+      return '<div class="bar-item"><span>' + label + '</span><span class="track"><span style="width:' + p + '%"></span></span><span class="val">' + curText + '</span></div>';
+    }
+    var progs = '';
+    progs += pctbar('문턱(25%)', Math.min(d.total, d.minUse), d.minUse, WT.pct(d.minUse > 0 ? Math.min(100, d.total / d.minUse * 100) : 100, 0));
+    progs += pctbar('기본 한도', Math.min(d.grossDed, d.baseLimit), d.baseLimit, WT.pct(d.baseLimit > 0 ? Math.min(100, d.grossDed / d.baseLimit * 100) : 0, 0));
+    var addCur = d.grossDed - d.baseLimit;
+    progs += pctbar('추가 한도', Math.max(0, Math.min(addCur, d.addLimit)), d.addLimit, WT.pct(d.addLimit > 0 ? Math.max(0, Math.min(100, addCur / d.addLimit * 100)) : 0, 0));
+    $('progList').innerHTML = progs;
+
+    // 황금비율 시뮬레이션
+    var gbox = '';
+    var isLow = d.low;
+    if (d.gross <= 0) {
+      gbox = '<p class="note">총급여를 입력하면 시뮬레이션이 표시됩니다.</p>';
+    } else if (d.total <= d.minUse) {
+      var needThresh = d.minUse - d.total;
+      gbox += '<div class="callout warn"><strong>아직 문턱 미달:</strong> 최저사용금액까지 <strong>' + WT.won(needThresh) + '</strong> 남았습니다. 이 구간에서는 어떤 카드로 써도 공제는 0원이며, 문턱을 넘는 순간부터 공제가 시작됩니다.</div>';
+      var chk = requiredExtra(d, 'd');
+      var trn = requiredExtra(d, 't');
+      var cdr = requiredExtra(d, 'c');
+      gbox += '<div class="table-wrap"><table><thead><tr><th>문턱부터 채울 때</th><th class="num">최종 공제액</th><th class="num">필요 결제액</th></tr></thead><tbody>';
+      gbox += '<tr><td>체크·현금영수증 (30%)</td><td class="num">' + WT.won(chk.maxDed) + '</td><td class="num">' + WT.won(chk.need) + '</td></tr>';
+      gbox += '<tr><td>대중교통·전통시장 (40%)</td><td class="num">' + WT.won(trn.maxDed) + '</td><td class="num">' + WT.won(trn.need) + '</td></tr>';
+      gbox += '<tr><td>신용카드 (15%)</td><td class="num">' + WT.won(cdr.maxDed) + '</td><td class="num">' + WT.won(cdr.need) + '</td></tr>';
+      gbox += '</tbody></table></div>';
+    } else {
+      var rD = requiredExtra(d, 'd');
+      var rT = requiredExtra(d, 't');
+      var rC = requiredExtra(d, 'c');
+      var rE = requiredExtra(d, 'e');
+      gbox += '<div class="kv"><span class="k">현재 예상 공제액</span><span class="v">' + WT.won(d.totalDed) + '</span></div>';
+      gbox += '<div class="kv"><span class="k">앞으로 더 받을 수 있는 최대 공제 (추가)</span><span class="v pos">' + WT.won(Math.max(rD.gain, rT.gain, rC.gain, rE.gain)) + '</span></div>';
+      gbox += '<div class="table-wrap"><table><thead><tr><th>더 쓸 결제수단</th><th class="num">더 쓸 금액</th><th class="num">최대 공제액</th><th class="num">공제 증가</th></tr></thead><tbody>';
+      gbox += '<tr class="highlight"><td>체크카드·현금영수증 (30%)</td><td class="num">' + WT.won(rD.need) + '</td><td class="num">' + WT.won(rD.maxDed) + '</td><td class="num">+' + WT.won(rD.gain) + '</td></tr>';
+      gbox += '<tr><td>대중교통·전통시장 (40%)</td><td class="num">' + WT.won(rT.need) + '</td><td class="num">' + WT.won(rT.maxDed) + '</td><td class="num">+' + WT.won(rT.gain) + '</td></tr>';
+      if (isLow) gbox += '<tr><td>문화체육 (30%)</td><td class="num">' + WT.won(rE.need) + '</td><td class="num">' + WT.won(rE.maxDed) + '</td><td class="num">+' + WT.won(rE.gain) + '</td></tr>';
+      gbox += '<tr><td>신용카드 (15%)</td><td class="num">' + WT.won(rC.need) + '</td><td class="num">' + WT.won(rC.maxDed) + '</td><td class="num">+' + WT.won(rC.gain) + '</td></tr>';
+      gbox += '</tbody></table></div>';
+      if (rD.need <= 0) gbox += '<p class="note">✅ 이미 받을 수 있는 최대 공제(기본+추가 한도)에 도달했습니다. 더 써도 공제는 늘지 않습니다.</p>';
+      else gbox += '<p class="note">가장 효율적인 방법: 지금부터 발생하는 소비는 <strong>체크카드·현금영수증</strong>으로 결제하고, 교통·전통시장 지출은 해당 카드로 결제하세요. 체크카드로 <strong>' + WT.won(rD.need) + '</strong>을 더 쓰면 최대 공제까지 도달합니다.</p>';
+    }
+    $('goldenBox').innerHTML = gbox;
+
+    // 부부 시나리오
+    var cp = coupleCalc(p1, inp.p2);
+    var cbox = '';
+    if (inp.p2.gross <= 0 && (inp.p2.c + inp.p2.d + inp.p2.e + inp.p2.m + inp.p2.t) <= 0) {
+      cbox = '<p class="note">배우자 총급여·카드 사용액을 입력하면 합산·명의 배분 시나리오를 비교해 드립니다. (무소득 배우자의 카드 사용액은 본인 사용액에 합산 가능합니다.)</p>';
+    } else {
+      cbox += '<div class="table-wrap"><table><thead><tr><th>시나리오</th><th class="num">가구 합계 공제</th><th class="num">예상 절세</th></tr></thead><tbody>';
+      for (var i = 0; i < cp.scenarios.length; i++) {
+        var s = cp.scenarios[i];
+        cbox += '<tr' + (s.key === cp.best.key ? ' class="highlight"' : '') + '><td>' + s.name + '<br><span class="tiny muted">' + s.desc + '</span></td><td class="num">' + WT.won(s.ded) + '</td><td class="num">' + WT.won(s.save) + '</td></tr>';
+      }
+      cbox += '</tbody></table></div>';
+      if (cp.best.key !== 'A') cbox += '<p class="note">✅ 현재 각자 신고보다 <strong>' + cp.best.name + '</strong>이(가) 유리합니다 (+' + WT.won(cp.best.ded - cp.scenarios[0].ded) + ' 공제).</p>';
+      if (cp.optimal) {
+        cbox += '<p class="note">최적 배분: 본인 신용 ' + WT.won(cp.optimal.alloc1.c) + ' / 배우자 신용 ' + WT.won(cp.optimal.pool.c - cp.optimal.alloc1.c) + ', 본인 체크 ' + WT.won(cp.optimal.alloc1.d) + ' / 배우자 체크 ' + WT.won(cp.optimal.pool.d - cp.optimal.alloc1.d) + (cp.optimal.childrenTo ? ' · 자녀 한도는 ' + cp.optimal.childrenTo + ' 귀속' : '') + '</p>';
+      }
+      cbox += '<p class="note">※ 배우자 총급여 ' + WT.won(inp.p2.gross) + (cp.spouseEligible ? ' → 기본공제 대상 배우자(총급여 500만원 이하)로 사용액 합산 가능' : ' → 각자 근로소득자로 25% 문턱·한도 개별 적용') + '</p>';
+    }
+    $('coupleBox').innerHTML = cbox;
+
+    // 보금자리론
+    var hs = housingStatus(inp.house);
+    var hbox = '';
+    var badge = hs.eligible ? '<span class="badge ok">공제 대상</span>' : '<span class="badge danger">공제 대상 아님</span>';
+    hbox += '<div style="margin-bottom:8px">' + badge + ' <span class="tiny muted">공제 한도 ' + (hs.limit > 0 ? WT.won(hs.limit) : '—') + '</span></div>';
+    for (var j = 0; j < hs.checks.length; j++) {
+      hbox += '<div class="tiny" style="margin-bottom:3px">' + (hs.checks[j].ok ? '✅ ' : '❌ ') + hs.checks[j].text + '</div>';
+    }
+    hbox += '<div class="kv"><span class="k">연간 이자상환액</span><span class="v">' + WT.won(hs.interest) + '</span></div>';
+    hbox += '<div class="kv"><span class="k">공제 한도</span><span class="v">' + (hs.limit > 0 ? WT.won(hs.limit) : '—') + '</span></div>';
+    hbox += '<div class="kv total"><span class="k">장기주택저당 이자 소득공제액</span><span class="v">' + WT.won(hs.deduction) + '</span></div>';
+    if (hs.deduction > 0) {
+      var saveMe = hs.deduction * marginal(p1.gross).totalRate;
+      var saveSp = hs.deduction * marginal(inp.p2.gross).totalRate;
+      hbox += '<div class="kv"><span class="k">절세 효과 (본인 세대주 / 배우자 세대주)</span><span class="v">' + WT.won(saveMe) + ' / ' + WT.won(saveSp) + '</span></div>';
+      if (inp.p2.gross > 0) hbox += '<p class="note">' + (saveSp > saveMe ? '배우자(총급여 ' + WT.won(inp.p2.gross) + ')' : '본인') + '의 한계세율이 더 높아 그쪽이 세대주(공제자)일 때 절세액이 큽니다. 단, 세대당 1명만 공제받을 수 있습니다.</p>';
+      hbox += '<p class="note">이자상환액 ' + WT.won(hs.interest) + ' 중 ' + WT.won(hs.deduction) + ' 공제 · 한도 초과 ' + WT.won(Math.max(0, hs.interest - hs.limit)) + (hs.interest > hs.limit ? ' (초과분은 공제 불가)' : '') + '</p>';
+    }
+    $('houseBox').innerHTML = hbox;
+
+    // 종합한도
+    var cardHousehold = Math.max(cp.best ? cp.best.ded : 0, 0);
+    var totalDedForCap = cardHousehold + hs.deduction;
+    var cap = 25000000;
+    var capBox = '';
+    capBox += '<div class="kv"><span class="k">카드 공제 (가구 최적)</span><span class="v">' + WT.won(cardHousehold) + '</span></div>';
+    capBox += '<div class="kv"><span class="k">주택자금 공제 (보금자리론 이자)</span><span class="v">' + WT.won(hs.deduction) + '</span></div>';
+    capBox += '<div class="kv total"><span class="k">소득공제 합계</span><span class="v">' + WT.won(totalDedForCap) + '</span></div>';
+    if (totalDedForCap > cap) {
+      capBox += '<div class="callout warn"><strong>종합한도 초과 ' + WT.won(totalDedForCap - cap) + '</strong> — 초과분은 과세표준에 다시 더해집니다. 실제 공제액은 ' + WT.won(cap) + '으로 제한될 수 있습니다.</div>';
+    } else {
+      capBox += '<p class="note">✅ 종합한도 2,500만원 이내 (여유 ' + WT.won(cap - totalDedForCap) + '). 신용카드·주택자금 외에 노란우산·청약저축 등 다른 소득공제가 있으면 함께 합산해 확인하세요.</p>';
+    }
+    $('capBox').innerHTML = capBox;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var inputs = document.querySelectorAll('input, select');
+    for (var i = 0; i < inputs.length; i++) {
+      inputs[i].addEventListener('input', render);
+      inputs[i].addEventListener('change', render);
+    }
+    $('resetBtn').addEventListener('click', function () {
+      for (var key in DEFAULTS) {
+        if (!Object.prototype.hasOwnProperty.call(DEFAULTS, key)) continue;
+        var el = $(key);
+        if (!el) continue;
+        if (el.type === 'checkbox') el.checked = !!DEFAULTS[key];
+        else el.value = DEFAULTS[key];
+      }
+      render();
+    });
+    render();
+  });
+
+  /* 테스트용 노출 (브라우저에서는 무해) */
+  window.__YT = { cardDeduction: cardDeduction, marginal: marginal, limits: limits, requiredExtra: requiredExtra, housingStatus: housingStatus, coupleCalc: coupleCalc };
+})();
+</script>
+</body>
+</html>
