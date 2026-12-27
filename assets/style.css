@@ -139,6 +139,13 @@ p { margin: 0 0 1em; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .tag { font-size: .76rem; font-weight: 600; background: var(--bg-soft); color: var(--text-soft); padding: 2px 8px; border-radius: 999px; }
 
+/* ── 영문 실무 자료 링크 ───────────────────── */
+.res-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.res-list li { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.res-list a { font-weight: 700; }
+.res-list .tag { margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.res-list p { margin: 4px 0 0; }
+
 /* ── 계산기 레이아웃 ───────────────────────── */
 .calc-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 22px; align-items: start; }
 @media (max-width: 960px) { .calc-layout { grid-template-columns: 1fr; } }
